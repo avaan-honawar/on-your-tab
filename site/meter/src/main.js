@@ -9,9 +9,10 @@
 //   data-limit="5"        cents a question may cost to begin with, or "none"
 //   data-corner="right"   which bottom corner the pill sits in
 //   data-look="dark"      "light", "dark" or "auto"
-//   data-prices="…"       another address for the price list
+//   data-prices="…"       your own copy of the price list, for when the public one is down
 //   data-panel="none"     no pill: draw your own with window.onYourTab
 
+import { LIST_URL } from "../../lib/prices.js";
 import { createMeter, publicFace } from "./meter.js";
 import { PriceBook } from "./pricebook.js";
 import { mountPanel, paint } from "./panel.js";
@@ -22,8 +23,8 @@ function start(page) {
   const options = page.document?.currentScript?.dataset || {};
   const store = storage(page);
   const nativeFetch = page.fetch.bind(page);
-  const url = options.prices ? new URL(options.prices, page.document.baseURI).href : undefined;
-  const book = new PriceBook({ copy: SNAPSHOT, fetchList: nativeFetch, store, url });
+  const urls = [LIST_URL, ...(options.prices ? [new URL(options.prices, page.document.baseURI).href] : [])];
+  const book = new PriceBook({ copy: SNAPSHOT, fetchList: nativeFetch, store, urls });
   const saved = readLimit(store?.getItem("on-your-tab-limit"));
   const meter = createMeter({ page, limit: saved !== undefined ? saved : readLimit(options.limit) ?? (options.limit === "none" ? null : 5), book });
 

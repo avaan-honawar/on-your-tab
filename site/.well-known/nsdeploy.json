@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "on_your_tab",
+      "front_man": "guide",
+      "aliases": [
+        "on_your_tab",
+        "guide"
+      ],
+      "url": "on_your_tab"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

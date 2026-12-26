@@ -76,3 +76,21 @@ test("odd values in a file do not break the sum", () => {
     assert.ok(Number.isFinite(most.middle), JSON.stringify(more));
   }
 });
+
+test("a site saved as plain numbers prices the same as the site itself", async () => {
+  const { packShape, unpackShape } = await import("../site/lib/pricecheck.js");
+  const agent = (name, extra) => ({ name, function: { description: "d" }, instructions: "Help the visitor. ".repeat(40), ...extra });
+  const text = JSON.stringify({ tools: [
+    agent("front", { tools: ["a", "b", "https://partner.example/tours", "website_look"], max_steps: 9 }),
+    agent("a", { tools: ["website_look", "b"] }), agent("b", { max_steps: 3 }), { name: "website_look", toolbox: "website_look" },
+  ] });
+  const { parseNetwork } = await import("../site/lib/reader.js");
+  const shape = describeSite({ network: parseNetwork(text, "n") });
+  const packed = JSON.parse(JSON.stringify(packShape(shape)));
+  assert.ok(!JSON.stringify(packed).match(/[a-z]/i), "numbers only");
+  for (const price of [{ input: 40_000, output: 160_000, cacheRead: 0, cacheWrite: 40_000, perCall: 0, maxOutput: 8000, thinks: false }, { input: 3e6, output: 15e6, cacheRead: 0, cacheWrite: 3e6, perCall: 5, maxOutput: null, thinks: true }]) {
+    const a = priceQuestion(shape, price);
+    const b = priceQuestion(unpackShape(packed, shape.partners.length), price);
+    for (const kind of ["least", "typical", "most"]) for (const field of ["calls", "input", "output", "low", "middle", "high"]) assert.equal(b[kind][field], a[kind][field], `${kind} ${field}`);
+  }
+});

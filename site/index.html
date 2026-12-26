@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On Your Tab: know what an agent costs you</title>
+<meta name="description" content="Agents on websites run on your own AI key. On Your Tab shows the price before you ask, counts every call while they work, and stops at your limit.">
+<meta name="theme-color" content="#f5f5f6">
+<link rel="canonical" href="https://avaan-honawar.github.io/on-your-tab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="On Your Tab">
+<meta property="og:description" content="Agents run in your tab. They also run up your tab.">
+<meta property="og:url" content="https://avaan-honawar.github.io/on-your-tab/">
+<meta property="og:image" content="https://avaan-honawar.github.io/on-your-tab/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<!-- The meter, on its own site. This is the line any other agentic site can add. -->
+<script src="meter/on-your-tab.js" data-limit="5" data-corner="right" data-look="light" data-prices="prices/models.json"></script>
+<script type="module" src="app/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="On Your Tab, top of the page">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="17.5" width="18" height="3" rx="1.5" fill="#14181f"/><rect x="3" y="13" width="18" height="3" rx="1.5" fill="#2f6bff"/><rect x="3" y="7" width="18" height="4.5" rx="1.6" fill="#ee5a33"/><rect x="1" y="3.4" width="22" height="1.4" rx=".7" fill="#8fa9a2"/></svg>
+    <span>On Your Tab</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#check">Price check</a>
+    <a href="#meter">The meter</a>
+    <a href="#assistant">Assistant</a>
+    <a href="#prices">Price list</a>
+  </nav>
+  <a class="button small" href="#add">Add it to your site</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-words">
+    <h1 id="hero-title">Agents run in your tab. <span>They also run up your tab.</span></h1>
+    <p class="lead">On agentic sites, every step an agent takes is paid for with your own AI key. On Your Tab shows the price before you ask, counts each call, and stops at your limit.</p>
+
+    <div class="demo" aria-label="Simulation">
+      <div class="demo-ask">
+        <p><span id="demo-question"></span><small id="demo-expected"></small></p>
+        <button class="button" id="demo-run" type="button">Ask</button>
+      </div>
+      <ul class="spenders" id="demo-spenders" aria-label="Who is spending"></ul>
+      <fieldset class="limits" id="demo-limits">
+        <legend>Stop at</legend>
+        <label><input type="radio" name="demo-limit" value="2"><span>2¢</span></label>
+        <label><input type="radio" name="demo-limit" value="3"><span>3¢</span></label>
+        <label><input type="radio" name="demo-limit" value="5" checked><span>5¢</span></label>
+        <label><input type="radio" name="demo-limit" value="10"><span>10¢</span></label>
+        <label><input type="radio" name="demo-limit" value="none"><span>No limit</span></label>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="hero-stage" id="hero-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="tag limit-tag" id="demo-limit-tag"><span>Your limit</span> <b></b></div>
+    <div class="total" id="demo-total"><b>0¢</b><span id="demo-state">Each plate is one call to the AI model. Its thickness is what it cost.</span></div>
+    <p class="ghost-tag" id="demo-ghost"></p>
+    <p class="fine sim-note"><b>Simulation.</b> Two made-up sites and no AI model, so nothing is spent. The runtime and the meter are the real ones.</p>
+  </div>
+  <p class="heard" role="status" id="demo-heard"></p>
+</section>
+
+<section class="check" id="check" aria-labelledby="check-title">
+  <div class="intro">
+    <h2 id="check-title">Know the price before you ask.</h2>
+    <p>Paste the address of any agentic site. On Your Tab reads the files it already publishes and works out what one question costs. You need no key, and nothing about you is sent.</p>
+  </div>
+  <form class="check-form" id="check-form">
+    <label class="field grow"><span>Site address, or a name from the list</span><input id="check-address" name="site" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://…" required></label>
+    <label class="field"><span>AI model</span><select id="check-model" name="model"></select></label>
+    <button class="button" type="submit" id="check-go">Check the price</button>
+  </form>
+  <p class="tries" id="check-tries"><span>Try</span></p>
+  <p class="problem" id="check-problem" role="alert" hidden></p>
+  <div class="result" id="check-result" aria-live="polite" aria-busy="true">
+    <div class="field-stage" id="check-stage"><canvas aria-hidden="true"></canvas><p class="caption" id="check-caption"></p></div>
+    <div class="figures">
+      <h3 id="check-site"></h3>
+      <dl>
+        <div class="main-figure"><dt>A typical question</dt><dd id="check-typical"></dd><dd class="why" id="check-typical-why"></dd></div>
+        <div><dt>At least</dt><dd id="check-least"></dd><dd class="why" id="check-least-why"></dd></div>
+        <div><dt>At most</dt><dd id="check-most"></dd><dd class="why" id="check-most-why"></dd></div>
+      </dl>
+    </div>
+    <details class="working" id="check-working"><summary>How this was worked out</summary><div id="check-steps"></div></details>
+    <div class="badge-row" id="check-badge">
+      <div><h4>A badge for this site</h4><p>It links to this price check and shows the date.</p></div>
+      <div id="badge-preview"></div>
+      <button class="button quiet" type="button" id="badge-copy">Copy the badge</button>
+    </div>
+  </div>
+</section>
+
+<section class="meter" id="meter" aria-labelledby="meter-title">
+  <div class="meter-pin">
+    <canvas aria-hidden="true"></canvas>
+    <div class="meter-words">
+      <h2 id="meter-title">A receipt for every question.</h2>
+      <p>The meter sits between the site and your AI provider. It reads the token counts that come back, multiplies them by public prices, and gives each agent its own line.</p>
+      <p class="fine">From the simulation above.</p>
+    </div>
+    <ol class="layers" id="meter-layers"></ol>
+  </div>
+  <div class="add" id="add">
+    <h2>Any agentic site can add it with one line.</h2>
+    <div class="code"><pre><code id="meter-line">&lt;script src="on-your-tab.js" data-limit="5"&gt;&lt;/script&gt;</code></pre>
+      <div class="code-buttons"><button class="button light" type="button" id="meter-copy">Copy the line</button><a class="button dim" href="meter/on-your-tab.js" download>Download the file</a></div></div>
+    <ul class="facts">
+      <li><h3>It stops in time</h3><p>Before each call it sets aside the most that call could cost. If your limit cannot cover it, the call is not made.</p></li>
+      <li><h3>You still get an answer</h3><p>A small part of the limit is kept back, so the site can answer after a partner is stopped.</p></li>
+      <li><h3>It never reads your key</h3><p>The key passes through unopened. Nothing you ask is stored or sent anywhere.</p></li>
+      <li><h3>Nothing else changes</h3><p>The official runtime stays as it is. Put the file beside your page and the line above your scripts.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="assistant" id="assistant" aria-labelledby="assistant-heading">
+  <div class="intro">
+    <h2 id="assistant-heading">Ask what asking would cost.</h2>
+    <p>This site has agents too. They price other sites, compare models, set your limit and explain your receipt. They are metered like everyone else.</p>
+  </div>
+  <div class="assistant-frame">
+    <div class="assistant-side">
+      <h3>Try one of these</h3>
+      <div class="samples" id="assistant-samples"></div>
+      <p class="fine">With your own key, your messages and what the agents look up go to the AI provider you choose below. You are asked first before your limit changes or another site is contacted.</p>
+      <div class="sim-switch" id="assistant-sim"><p>No key? See the real agents and tools with a stand-in for the AI model.</p><button class="button quiet" type="button">Use the simulation</button></div>
+    </div>
+    <div class="assistant-main">
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. The rest of the page works without it.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prices" id="prices" aria-labelledby="prices-title">
+  <div class="intro">
+    <h2 id="prices-title">What <span id="prices-count">300</span> agentic sites cost to ask.</h2>
+    <p>One plate is one site from the official list, all priced on the same model. Pick a plate to see how its price was worked out.</p>
+  </div>
+  <div class="prices-tools">
+    <label class="field grow"><span>Find a site</span><input id="prices-search" type="search" autocomplete="off" placeholder="Name or address"></label>
+    <label class="field"><span>Priced on</span><select id="prices-model"></select></label>
+  </div>
+  <div class="prices-stage" id="prices-stage"><canvas aria-hidden="true"></canvas><div class="axis" id="prices-axis" aria-hidden="true"></div><div class="tip" id="prices-tip" hidden></div></div>
+  <div class="table-wrap"><table id="prices-table">
+    <caption id="prices-caption"></caption>
+    <thead><tr><th scope="col" aria-sort="none"><button type="button" data-order="name">Site</button></th><th scope="col" aria-sort="ascending"><button type="button" data-order="typical">Typical</button></th><th scope="col" aria-sort="none"><button type="button" data-order="most">At most</button></th><th scope="col" aria-sort="none"><button type="button" data-order="agents">Agents</button></th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="prices-more"><button class="button quiet" type="button" id="prices-more">Show more</button><p><a href="prices/sites.csv" download>Download as CSV</a> <a href="prices/sites.json" download>Download as JSON</a></p></div>
+</section>
+
+<section class="notes" id="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">What the numbers can and cannot tell you</h2>
+  <div class="notes-grid">
+    <div><h3>Prices are estimates</h3><p>The price check counts the words a site sends on each step and assumes an ordinary number of steps. Token counts without the model’s own tokenizer are approximate, so each price comes with a range.</p></div>
+    <div><h3>Receipts are counts</h3><p>The meter uses the numbers your AI provider returns. If a provider returns none, it estimates and says so. Your provider’s own bill is always the one that counts.</p></div>
+    <div><h3>“At most” is rare</h3><p>It is what the official runtime’s own limits would allow if every agent used every step. Nearly every question costs a small part of it.</p></div>
+    <div><h3>Prices are public ones</h3><p>They come from OpenRouter’s public list. Your provider may charge more or less. You can type in your own price in the meter.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>On Your Tab is open source under the MIT licence. It was built with Claude Code for the Open Agentic Web Challenge.</p>
+  <p>It runs the unchanged <a href="https://github.com/cognizant-ai-labs/agentic-web">Agentic Web runtime</a> by Cognizant AI Lab (Apache 2.0). Model prices: <a href="https://openrouter.ai/models">OpenRouter</a>. It uses no cookies, no accounts and no tracking.</p>
+</footer>
+</body>
+</html>

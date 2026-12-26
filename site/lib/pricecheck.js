@@ -173,3 +173,29 @@ export function priceQuestion(site, price) {
   });
   return { least, typical, most };
 }
+
+// --- saving a site as numbers ----------------------------------------------------------
+
+/**
+ * Everything the price depends on, as a few numbers: no names and no texts. One row an
+ * agent, the front agent first: tokens sent each step, step limit, how many look-up tools
+ * it has, which rows it can call, and how many partner sites it can call.
+ */
+export function packShape(site) {
+  const agents = [site.front, ...site.helpers];
+  return agents.map((agent) => [
+    agent.perStep, agent.steps, agent.tools.website + agent.tools.other + agent.tools.servers,
+    agent.tools.helpers.map((name) => agents.findIndex((other) => other.name === name)).filter((index) => index >= 0),
+    agent.tools.partners.length,
+  ]);
+}
+
+/** The other way round. priceQuestion() gives the same answer for the result. */
+export function unpackShape(rows, partners = 0) {
+  const name = (index) => (index ? `helper ${index}` : "front agent");
+  const agents = rows.map(([perStep, steps, lookups, helpers, partnerCount], index) => ({
+    name: name(index), perStep, steps,
+    tools: { website: lookups, other: 0, servers: 0, helpers: helpers.map(name), partners: Array(partnerCount).fill("") },
+  }));
+  return { front: agents[0], helpers: agents.slice(1), partners: Array(partners).fill(""), servers: 0, model: "" };
+}

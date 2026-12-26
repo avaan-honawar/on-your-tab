@@ -1,4 +1,4 @@
-name,page,read_on,status,agents,partners,max_steps,tokens_per_step,least_cents,typical_cents,typical_low,typical_high,most_cents,typical_calls,most_calls,own_model,own_typical_cents,network_sha256
+name,page,read_on,status,agents,partners,front_max_steps,front_tokens_per_step,least_cents,typical_cents,typical_low,typical_high,most_cents,typical_calls,most_calls,named_model,named_model_typical_cents,network_sha256
 The Open Agentic Web Challenge,https://worldwideagenticweb.org/,2026-12-26,read,2,0,6,259,0.0074,0.1977,0.1581,0.2767,25.4542,5,144,gpt-5.5,9.2125,aac980f09af072438b39cc37839745af9977e7b0c03c6148fb49d6b4f56dc887
 Shutdown Clerk,https://shutdown-clerk.pages.dev/,2026-12-26,read,4,1,8,2765,0.045,0.3789,0.3031,0.5304,43.6626,6,180,alibaba/qwen3.8-flash,0.3789,5e23c6a4ce846412999605221634b6aa6ad178b06b4faccfb3370f5315538be5
 Plainly (agentic edition),https://sainath998.github.io/plainly-agent/,2026-12-26,read,2,0,10,1575,0.0272,0.2962,0.2369,0.4146,50.0751,6,180,gemini-nano,,b196c1c33d23fc35d334c1cad4da70aa73e4fbc73018f0c1680cb819f9093029
@@ -19,33 +19,33 @@ AegisWeave,https://pecopeko.github.io/aegisweave/,2026-12-26,read,4,0,12,2135,0.
 FactGate,https://factgate.vercel.app/,2026-12-26,read,4,0,12,3639,0.0581,0.458,0.3664,0.6411,63.4563,6,180,alibaba/qwen3.8-flash,0.458,12cfffd913bbebb3a4e32dd1db0ecfcaadf773bb89d23967b21f817682d33c33
 Recalled?,https://chen931222.github.io/recalled/,2026-12-26,read,1,0,12,2528,0.0415,0.284,0.2272,0.3976,4.0909,4,12,alibaba/qwen3.8-flash,0.284,3021b11710f8570e1b193efdb2cec9bfd744155d28f7a1c742fcb628df1660ef
 Memory Policy Audit,https://skybleak333.github.io/memory-policy-audit/agents/,2026-12-26,read,2,0,5,430,0.01,0.2045,0.1636,0.2863,17.781,6,120,alibaba/qwen3.8-flash,0.2045,eeae61e0a683f0861f68f2ba8ad11c647a061191f9f85f7a5044553030d01824
-Kasirku — Rumah Arny,https://kasirku.trade/toko/rumah-arny,2026-12-26,slow,,,,,,,,,,,,,,
+Kasirku — Rumah Arny,https://kasirku.trade/toko/rumah-arny,2026-12-26,read,1,0,12,3066,0.0495,0.3163,0.2531,0.4428,4.1878,4,12,alibaba/qwen3.8-flash,0.3163,96476a46f177ff8942ced4665180c8026af21eac09467a4866c8355f876eafe5
 Brief Desk,https://agenticsystemcore.com/desk/,2026-12-26,read,2,2,12,3635,0.0581,0.4549,0.3639,0.6368,63.0999,6,180,anthropic/claude-haiku-5.5,0.2532,c6b62eaa88add5e157d1fa35da2c8fd4d3da05ff2563321932b99e0901d96515
 Rayo,https://akshit9162.github.io/rayo/,2026-12-26,read,2,5,8,3373,0.0541,0.4087,0.3269,0.5721,45.1881,6,180,alibaba/qwen3.8-flash,0.4087,bf63c56ad71baf843b9fa3967b827887a55e52dd6499c499492107e45d458145
 Trip Relay,https://pham-canh.github.io/trip-relay/,2026-12-26,read,2,1,12,2425,0.0399,0.3569,0.2855,0.4996,60.1596,6,180,alibaba/qwen-3.5-35b-a3b,,96a038309384f707bd5af5274859cc0716ac3747f4d40d70d4d0930aabe18d8b
 BEZEN Reader,https://bezen-reader.netlify.app/,2026-12-26,read,4,0,12,2025,0.0339,0.2115,0.1692,0.296,57.6648,4,180,alibaba/qwen3.8-flash,0.2115,eb65c052f9f41ea96914e57e75c6cbc69ba1506de2b4b93e73fd780d544b193d
-Holovessel 络宇,https://aphrogenes.com/holovessel/,2026-12-26,read,4,4,12,3194,0.0515,0.1831,0.1465,0.2564,59.5764,3,180,deepseek-flash,,f4a470a5a28a482d8bc78364866ec238aba524f51385c89f27bf449edd98e773
-RungLab Trust Peer,https://agentic.runglab.dev/,2026-12-26,read,4,0,12,1772,0.0301,0.1397,0.1118,0.1956,57.9483,3,180,alibaba/qwen3.8-flash,0.1397,ae94bccce78d03ed5f7603e38df82d04e487fcc74be2f81412f81b3d37d13d8c
+Holovessel 络宇,https://aphrogenes.com/holovessel/,2026-12-26,read,4,4,12,7994,0.1235,0.7978,0.6382,1.1169,72.5364,6,180,deepseek-flash,,f4a470a5a28a482d8bc78364866ec238aba524f51385c89f27bf449edd98e773
+RungLab Trust Peer,https://agentic.runglab.dev/,2026-12-26,read,4,0,12,2572,0.0421,0.3716,0.2972,0.5202,60.1083,6,180,alibaba/qwen3.8-flash,0.3716,ae94bccce78d03ed5f7603e38df82d04e487fcc74be2f81412f81b3d37d13d8c
 Bounty Desk,https://jdz-green.github.io/bounty-desk/,2026-12-26,read,1,1,14,2763,0.045,0.2981,0.2385,0.4174,70.2603,4,180,alibaba/qwen3.8-flash,0.2981,c0e6a0e1061aded1071d0b1a27d4b1bcc8e58678a39a25fc01a81c1302c26dd4
 OpenRFQ Procurement Desk,https://lab-buyer.komalvardhan.com/,2026-12-26,read,2,5,16,2513,0.0412,0.3536,0.2828,0.495,76.5837,6,180,deepseek/deepseek-v4-flash,0.1498,3c480df95528076bda7ad6a47fe10b8f297b3903709d06c93da87ae99f4adecf
 OpenRFQ Supplier A,https://lab-sa.komalvardhan.com/,2026-12-26,read,1,0,6,230,0.007,0.1462,0.1169,0.2046,1.0124,4,6,deepseek/deepseek-v4-flash,0.0421,b2e707a056707acdcc67eaac00e1ef5b8d43fd920e58d67f2bef807a8a17e8c2
 OpenRFQ Supplier B,https://lab-sb.komalvardhan.com/,2026-12-26,read,1,0,6,229,0.007,0.1461,0.1169,0.2046,1.0124,4,6,deepseek/deepseek-v4-flash,0.0421,5219584468a5dbdaed24187ff95f58e7bbcbbf61b659468690ca35081161973a
 VoiceLoom,https://linhnguyen-gt.github.io/voiceloom/,2026-12-26,read,1,2,12,3134,0.0505,0.3204,0.2563,0.4486,63,4,180,alibaba/qwen3.8-flash,0.3204,fdd6fa2b126ebc624d4cd284f09cacb6e3e2ba5272fec79b87004871789bbd99
-FlightRights Desk,https://flightrights-desk.bedir-ai.workers.dev/,2026-12-26,read,2,1,12,1909,0.0322,0.1433,0.1146,0.2006,58.572,3,180,alibaba/qwen3.8-flash,0.1433,4faefcda5b5f5b6807042b531f180c8776354decd26c16a8ac3d838568c69d23
+FlightRights Desk,https://flightrights-desk.bedir-ai.workers.dev/,2026-12-26,read,2,1,12,3309,0.0532,0.43,0.344,0.602,62.352,6,180,alibaba/qwen3.8-flash,0.43,4faefcda5b5f5b6807042b531f180c8776354decd26c16a8ac3d838568c69d23
 Disruption Ledger,https://disruption-ledger.bedir-ai.workers.dev/,2026-12-26,read,2,0,12,2915,0.0473,0.4125,0.33,0.5775,61.8282,6,180,alibaba/qwen3.8-flash,0.4125,a87a60a7e7ebeeefc14e46671d56ffa593c79b727bd4d15883a3b6622e2611b7
 AgentGuard,https://ahmed-za55.github.io/agentguard/,2026-12-26,read,4,0,12,2430,0.04,0.3661,0.2929,0.5124,60.1164,6,180,alibaba/qwen3.8-flash,0.3661,b3cb0c3d40bc25c7824aa738d5a0b61482b8fc30d8d9c418b244de4d9f307452
 RxGuard Commons,https://ihnpop.github.io/rxguard-commons/,2026-12-26,read,4,3,12,2454,0.0403,0.3582,0.2866,0.5014,59.7276,6,180,openai/gpt-4o-mini,0.2735,9fb015a10675fefeb01d83881438a22fe4d32f16d9b05111fd7e6c27768fba3b
 TrustDesk,https://ghea12.github.io/trustdesk/,2026-12-26,read,5,1,12,3153,0.0508,0.415,0.332,0.5811,61.3908,6,180,alibaba/qwen3.8-flash,0.415,79b681deb2b20e6609d72138681f0a6867e47b3b77501e79a6bb4f990d92b04d
 AgenticFab,https://kietvt3195.github.io/agentic-fab/,2026-12-26,read,4,0,12,1600,0.0275,0.2886,0.2309,0.404,57.7053,6,180,gpt-4o-mini,0.2039,ce8ea702fdb0e5284f5260f4e40729d5a935fe85ab4ba03e514b7f2750b2a8e0
-Readout,https://trial-readout.pages.dev/,2026-12-26,read,3,2,8,2117,0.0353,0.1515,0.1212,0.2121,42.1047,3,180,alibaba/qwen3.8-flash,0.1515,35333251f4495eb540b5798f1897580e526bb65b8ca3059a61f32a003bc92ddb
+Readout,https://trial-readout.pages.dev/,2026-12-26,read,3,2,8,3517,0.0563,0.4454,0.3562,0.6235,45.8847,6,180,alibaba/qwen3.8-flash,0.4454,35333251f4495eb540b5798f1897580e526bb65b8ca3059a61f32a003bc92ddb
 Endpoint Primer,https://endpoint-primer.pages.dev/,2026-12-26,read,1,0,6,1822,0.0309,0.2417,0.1934,0.3384,1.1557,4,6,alibaba/qwen3.8-flash,0.2417,f926b5a366bdeddd14c069fb66c62fd3a86752cea58562b6b714cf6f3cf5be7c
 VektorZero Labs,https://labs.ecosy.pro/,2026-12-26,read,4,0,12,2801,0.0456,0.3912,0.3129,0.5476,60.7509,6,180,alibaba/qwen3.8-flash,0.3912,63fed0b3c39efffb9c1c97424806dec2d492c468afd909e2cf27e700d633c57e
-SpendLens Desk,https://lenhihaoseo.github.io/spendlens-desk/,2026-12-26,read,2,1,12,1796,0.0305,0.1394,0.1116,0.1952,58.383,3,180,alibaba/qwen3.8-flash,0.1394,61220e39108ddedc01a98ddc4c4a12478e82907e06bf1a94109d34c3d522c23d
+SpendLens Desk,https://lenhihaoseo.github.io/spendlens-desk/,2026-12-26,read,2,1,12,3196,0.0515,0.4237,0.3389,0.5932,62.163,6,180,alibaba/qwen3.8-flash,0.4237,61220e39108ddedc01a98ddc4c4a12478e82907e06bf1a94109d34c3d522c23d
 Pricing Beacon,https://pricing-beacon-hub.github.io/,2026-12-26,read,1,0,12,3941,0.0627,0.3688,0.2951,0.5163,4.3453,4,12,alibaba/qwen3.8-flash,0.3688,0d69df7afdf75f6c038b4811f96aa620935a60326204e049a9aa6a5b68e6c764
-Lantern Lane,https://jottuyhoa2-beep.github.io/night-market-agents/,2026-12-26,slow,,,,,,,,,,,,,,
+Lantern Lane,https://jottuyhoa2-beep.github.io/night-market-agents/,2026-12-26,read,1,3,12,1649,0.0283,0.2313,0.185,0.3238,58.9905,4,180,alibaba/qwen3.8-flash,0.2313,2492673b712bcb5e7e15fedaa1adda1385b58cf66db4e6f0ac5b7fabeae8927e
 LicenseLedger,https://kevin9327.github.io/license-ledger/,2026-12-26,read,2,2,12,3309,0.0532,0.4268,0.3415,0.5975,62.2575,6,180,alibaba/qwen3.8-flash,0.4268,19bd9635b01d2f6c570dc3a4f51fb9ee2769ee7385cf6ba6c8c9eda5808fa4fb
 Speciate,https://machmoon.github.io/speciate/,2026-12-26,read,1,0,10,2401,0.0396,0.2764,0.2211,0.387,2.931,4,10,alibaba/qwen3.8-flash,0.2764,302af69d29a96343a4cfc3cc2c7a05e1d39d052bb65cffa89ba472c0b5b34896
-Lingo Bridge,https://lingo-bridge-271272218381.us-central1.run.app/,2026-12-26,read,3,1,12,1903,0.0321,0.143,0.1144,0.2002,58.1859,3,180,google/gemini-3.8-flash,0.9728,633fb5ae9ccefe27869929d05c8a08638f612c3f24cd0754d6431745690f5c24
+Lingo Bridge,https://lingo-bridge-271272218381.us-central1.run.app/,2026-12-26,read,3,1,12,2703,0.0441,0.3755,0.3004,0.5257,60.3459,6,180,google/gemini-3.8-flash,2.395,633fb5ae9ccefe27869929d05c8a08638f612c3f24cd0754d6431745690f5c24
 Gatehouse,https://zuhairhalawa.github.io/gatehouse/,2026-12-26,read,3,1,12,3224,0.0519,0.411,0.3288,0.5753,62.3412,6,180,alibaba/qwen3.8-flash,0.411,fc2c666bbdccce88711d340bc73a4b01ba108d306f51c921288dcb871b67df4c
 Second Helping,https://second-helping-delta.vercel.app/,2026-12-26,read,1,3,14,3008,0.0487,0.3128,0.2502,0.438,70.9218,4,180,alibaba/qwen3.8-flash,0.3128,20f2803d32effee575d8f6f8934667cc0504edfded4f87e4d084b39e40be9421
 Extension Release Review,https://extension-release-review.defcronyke.workers.dev/agent/,2026-12-26,read,1,0,5,501,0.0111,0.1624,0.1299,0.2274,0.7493,4,5,alibaba/qwen3.8-flash,0.1624,2df9560fd18033e1574df90be0cc26972e1fbb7ee37a1cbf9c608d3ac0cd40bb
@@ -68,15 +68,15 @@ GridShift Desk,https://gridshift-desk-262249810904.us-central1.run.app/,2026-12-
 CarbonPulse Oracle,https://carbonpulse-oracle-262249810904.us-central1.run.app/,2026-12-26,read,2,0,10,1816,0.0308,0.3225,0.2579,0.4515,50.8662,6,180,gpt-4.1-nano,0.1586,7dd1ee488b16a0852453ea880250b563d452f6fe1bd973645748f122466678e8
 QuakeShield Desk,https://ngominhtam1998.github.io/quakeshield-desk/,2026-12-26,read,3,3,12,4292,0.0679,0.5131,0.4104,0.7183,64.3878,6,180,alibaba/qwen3.8-flash,0.5131,fe4f4ffa62fc600bfcf8323084b265f2edce395f7fdec704f31e8b6f88bdc5b8
 TripSteward Concierge,https://pnrs.is-a.dev/tripsteward/,2026-12-26,read,3,2,16,2926,0.0474,0.3955,0.3164,0.5536,77.2155,6,180,alibaba/qwen3.8-flash,0.3955,dee63912ad114c3ac8d37df7417ca7000585f3a5d051ebf74a2af2bbd2a94ef0
-CityGlide Autonomous Fleet,https://pnrs.is-a.dev/rides/,2026-12-26,slow,,,,,,,,,,,,,,
+CityGlide Autonomous Fleet,https://pnrs.is-a.dev/rides/,2026-12-26,read,1,0,8,996,0.0185,0.1921,0.1537,0.2689,1.809,4,8,alibaba/qwen3.8-flash,0.1921,dd22e02e77a02d30a43335f44d5590416a906a9ea394d150d9c7a4d176c92df2
 MetroPass Experiences,https://pnrs.is-a.dev/experiences/,2026-12-26,read,1,0,8,933,0.0175,0.1883,0.1506,0.2637,1.8015,4,8,alibaba/qwen3.8-flash,0.1883,4846d175cd681bdbb49a5f938ac01ddaeaafead9ab8785e84ac4b968079a09ab
 ArcadeGuild,https://joyy28879-netizen.github.io/indie-arcade-agentic/,2026-12-26,read,4,2,12,3204,0.0516,0.4107,0.3285,0.575,61.1856,6,180,gpt-4.1-mini,0.8694,3d5f7821ef75918e945bcaca8b30d7f429debca44ad5a4d94a4133370f718618
-CommonTable,https://commontable.pages.dev/,2026-12-26,read,1,4,12,1707,0.0291,0.0475,0.038,0.0665,59.1471,1,180,deepseek/deepseek-v4-flash,0.0194,992a3a7c21d38f64232826fb81e7e93dd931c33b41462cedebc99834de61aa37
+CommonTable,https://commontable.pages.dev/,2026-12-26,read,1,4,12,2507,0.0411,0.2828,0.2262,0.3959,61.3071,4,180,deepseek/deepseek-v4-flash,0.1241,992a3a7c21d38f64232826fb81e7e93dd931c33b41462cedebc99834de61aa37
 CommonTable official creditors desk,https://commontable-occ.pages.dev/,2026-12-26,read,1,0,8,1318,0.0233,0.2114,0.1691,0.296,1.8477,4,8,deepseek/deepseek-v4-flash,0.0813,783c1c57844fe2198e82bcae3b0df65a7787e328f607472bc0c6da9965833f99
 CommonTable bondholders desk,https://commontable-bondholders.pages.dev/,2026-12-26,read,1,0,8,1324,0.0234,0.2118,0.1694,0.2965,1.8484,4,8,deepseek/deepseek-v4-flash,0.0815,f81ad06f7a968c4c2b94f8c4c1b96b20a74418b59a01330c8314dfc4b7b66b78
-CommonTable Ethiopia desk,https://commontable-ethiopia.pages.dev/,2026-12-26,read,1,0,8,1119,0.0203,0.0387,0.0309,0.0541,0.0673,1,1,deepseek/deepseek-v4-flash,0.0141,5cd320b2853acc04f42dc202a8be7dd4962a168a7a078d764a81c522931146bd
+CommonTable Ethiopia desk,https://commontable-ethiopia.pages.dev/,2026-12-26,read,1,0,8,1319,0.0233,0.2115,0.1692,0.2961,1.8478,4,8,deepseek/deepseek-v4-flash,0.0813,5cd320b2853acc04f42dc202a8be7dd4962a168a7a078d764a81c522931146bd
 CommonTable IMF desk,https://commontable-imf.pages.dev/,2026-12-26,read,1,0,8,1315,0.0233,0.2113,0.169,0.2958,1.8473,4,8,deepseek/deepseek-v4-flash,0.0812,202faa3fa828a453399e005a60ef847026ca3912699c8c82af15f49dc92c5db8
-Agent Porter,https://agent-porter-site.vercel.app/,2026-12-26,slow,,,,,,,,,,,,,,
+Agent Porter,https://agent-porter-site.vercel.app/,2026-12-26,read,2,1,12,4226,0.0669,0.4294,0.3434,0.6011,62.3331,6,180,alibaba/qwen3.8-flash,0.4294,29406a3859c6c6f70c25b1ea20494517c8b3f2bea845d027555ae3a2bbc79889
 SVA Open Agentic Web Node,https://eyeoverthink.github.io/sva-agentic-web/,2026-12-26,read,4,0,12,974,0.0181,0.2505,0.2004,0.3507,56.8656,6,180,,,6226ee39bb2093e08a20c31d3fceae4168674d06cb8ebea90e6e14d043ce8703
 RecallDesk,https://webinstudio-plugins.github.io/recalldesk/,2026-12-26,missing,,,,,,,,,,,,,,
 One Notice,https://one-notice.sweet-mode-34ca.workers.dev/,2026-12-26,read,3,3,12,2781,0.0453,0.4111,0.3289,0.5755,61.191,6,180,anthropic/claude-haiku-5.5,0.224,9c6c633399f0d078c468ef12126cb4293cf1a0d6846adfd2c785952942a6997e
@@ -99,24 +99,24 @@ Lex.NY,https://lex.banksyai.com/,2026-12-26,read,1,0,8,1803,0.0306,0.2405,0.1924
 Banksy AI Image Maker,https://img.banksyai.com/,2026-12-26,read,1,0,6,1285,0.0228,0.2095,0.1676,0.2932,1.1074,4,6,qwen4:35b-a3b,,4f5f597c8be79cbfa0ac3322640968b5dc831b6fe51a3cd4e6417eb73f8fbd61
 Banksy AI Agent Hub,https://agents.banksyai.com/,2026-12-26,read,1,11,8,3437,0.0551,0.3386,0.2709,0.474,47.2941,4,180,qwen4:35b-a3b,,151fb63b0375d333e4b5af806d3687b182a8881de4add8c2e085db11d4de8d0e
 PantryGuard Desk,https://taffy92.github.io/pantryguard-desk/,2026-12-26,read,2,2,12,3160,0.0509,0.4209,0.3367,0.5893,62.0793,6,180,alibaba/qwen3.8-flash,0.4209,0d0ec48d94dc61c9e13811d406f51bafe8638a161905402156ce6e96dd1a1ba1
-VeriWeb,https://m1vj.github.io/agentic-proof-web/,2026-12-26,read,4,1,8,3134,0.0505,0.4079,0.3263,0.5711,44.5131,6,180,alibaba/qwen3.8-flash,0.4079,74ab8d0440d0a5f8e363e144215beb0d9ebddd923c91367f64e24fc9ced5c1b9
-AdditiveAtlas,https://taffy92.github.io/additive-atlas/,2026-12-26,read,1,1,12,1541,0.0267,0.045,0.036,0.063,58.6989,1,180,alibaba/qwen3.8-flash,0.045,ba7f93bda5081b5112eae9681e69b9acf2b6b6f8b1c6b545f375ea346f384b07
+VeriWeb,https://m1vj.github.io/agentic-proof-web/,2026-12-26,read,4,1,8,3138,0.0506,0.4093,0.3274,0.573,44.5401,6,180,alibaba/qwen3.8-flash,0.4093,44e3e7107ff594d185ebdbe0b4c3da7426dd190f07f2b0415726fe5e61dce1fb
+AdditiveAtlas,https://taffy92.github.io/additive-atlas/,2026-12-26,read,1,1,12,2741,0.0447,0.2968,0.2375,0.4155,61.9389,4,180,alibaba/qwen3.8-flash,0.2968,ba7f93bda5081b5112eae9681e69b9acf2b6b6f8b1c6b545f375ea346f384b07
 The Olan Alum-int Assistant,https://theolan-agentified.vercel.app/,2026-12-26,read,1,0,12,3721,0.0594,0.3556,0.2845,0.4978,4.3057,4,12,alibaba/qwen3.8-flash,0.3556,6712df5612f42666926382d613b27d2f2cdb2d3a23f93dfa515812e66cd8489f
 Agentify Wizard,https://agentify-wizard.vercel.app/,2026-12-26,read,1,0,12,2727,0.0444,0.296,0.2368,0.4144,4.1267,4,12,alibaba/qwen3.8-flash,0.296,32a031122220d33aa631ebcdda85c4eff49ac151098ecabb63397ae8bd40c38c
-Reading Desk,https://changgi.github.io/reading-desk/,2026-12-26,read,3,1,14,2095,0.035,0.3014,0.2411,0.4219,68.9319,5,180,alibaba/qwen3.8-flash,0.3014,549afdea15bf672826bc80b7c4801cd96159901b6f351f88db5defc7c3e3063e
+Reading Desk,https://changgi.github.io/reading-desk/,2026-12-26,read,3,1,14,3495,0.056,0.4957,0.3965,0.6939,72.7119,6,180,alibaba/qwen3.8-flash,0.4957,549afdea15bf672826bc80b7c4801cd96159901b6f351f88db5defc7c3e3063e
 cf-x402-mcp Agentware Hub,https://cf-x402-mcp.yan8925298.workers.dev/agentic-web,2026-12-26,read,3,0,12,1301,0.0231,0.3284,0.2626,0.4597,59.7249,6,180,alibaba/qwen3.8-flash,0.3284,c7c0ddb36f2bc31b3484a629c45aff1a45d5504849f7f903b701fed1421e2468
-QuorumBus,https://marsone507-jpg.github.io/quorumbus/,2026-12-26,slow,,,,,,,,,,,,,,
+QuorumBus,https://marsone507-jpg.github.io/quorumbus/,2026-12-26,read,2,0,12,2327,0.0384,0.3616,0.2893,0.5061,60.3,6,180,alibaba/qwen3.8-flash,0.3616,6632f4807f349f10f9a5fe575cb33e1dd97b0a42678794f95e989701d188d34a
 Rulecard,https://rulecard-desk.vercel.app/,2026-12-26,read,1,6,12,3538,0.0566,0.3446,0.2757,0.4825,64.0908,4,180,anthropic/claude-haiku-5-5,0.1905,c24417c001157fdb17112e0b05a9458470d83e66bf29ba1db5894107c7ed907c
 SolarSense Desk,https://taffy92.github.io/solarsense-desk/,2026-12-26,read,2,2,12,3076,0.0497,0.4139,0.3311,0.5794,61.8687,6,180,alibaba/qwen3.8-flash,0.4139,94f6cf0c36d22a2c3ca1c0950064e3ef68399f2f410686a53c68aae7b940eb8c
-ServiceBridge,https://servicebridge-zeta.vercel.app/,2026-12-26,slow,,,,,,,,,,,,,,
+ServiceBridge,https://servicebridge-zeta.vercel.app/,2026-12-26,read,3,1,12,2288,0.0379,0.3392,0.2714,0.4748,59.2443,6,180,alibaba/qwen3.8-flash,0.3392,19a4f50621e066470cb700fdd1f769afd3ea00b11ec18dac920b1ce6803df879
 Already Decided,https://muratbhh222-hub.github.io/already-decided/,2026-12-26,read,1,1,8,2398,0.0395,0.2762,0.221,0.3867,44.4888,4,180,alibaba/qwen3.8-flash,0.2762,3627039d9a6630df247b3a233fd246cb7c293cb3776ce34b61e9297fd676a67b
-KeyCheck,https://aidless.github.io/open-agentic-web-keycheck/,2026-12-26,slow,,,,,,,,,,,,,,
+KeyCheck,https://aidless.github.io/open-agentic-web-keycheck/,2026-12-26,read,2,1,12,2638,0.0431,0.3755,0.3004,0.5257,60.7185,6,180,alibaba/qwen3.8-flash,0.3755,f29ab471700cc5eb701a091ed07f556496e3ec407351125ea3109b566489e78c
 ColdRelay Desk,https://coldrelay-desk.pages.dev/,2026-12-26,read,1,3,24,2561,0.042,0.286,0.2288,0.4004,111.0249,4,180,alibaba/qwen3.8-flash,0.286,fe6c45e60b98ef8c224e1e6520f2db761bc7f6392f2adc24d77fde409dfa9e6b
 EuroStudy & Mobility Agentic Navigator,https://luj704209-coder.github.io/eurostudy-oaw-navigator/,2026-12-26,read,1,1,12,2858,0.0464,0.3038,0.243,0.4254,62.2548,4,180,alibaba/qwen3.8-flash,0.3038,416fdefd9d6dc8486dd42b621a911e8cc8cd870f0578ffe461acc125adc1d6ed
-Dalbit Express,https://piaryyoon-ux.github.io/dalbit-express/,2026-12-26,slow,,,,,,,,,,,,,,
+Dalbit Express,https://piaryyoon-ux.github.io/dalbit-express/,2026-12-26,read,2,1,12,2655,0.0434,0.3908,0.3127,0.5471,61.1775,6,180,alibaba/qwen3.8-flash,0.3908,b1240ee03d366fdfe43b9d21ffade5ae414a0ca185c12008ef020f23ba716099
 Bandal Market,https://piaryyoon-ux.github.io/bandal-market/,2026-12-26,read,1,1,12,2297,0.038,0.2702,0.2162,0.3783,60.7401,4,180,alibaba/qwen3.8-flash,0.2702,43ce34d06732c290cf354a99fe01e363fa6f38342666c05f28852114c24eb9d2
 DramaDesk,https://seed949.github.io/dramadesk/,2026-12-26,read,4,1,12,3632,0.058,0.4556,0.3645,0.6379,62.5086,6,180,alibaba/qwen3.8-flash,0.4556,cdf7a362f87780c0dbbc0112e1f6c8bfa696d877a7ca2978717a0ee1de0efef9
-ShiftRelay,https://mohamed-oda245.github.io/shiftrelay/,2026-12-26,read,2,0,8,1007,0.0186,0.1139,0.0911,0.1594,40.6224,3,180,openai/gpt-oss-20b,0.0271,af6be5c0127bdf573534d3d73f6215532135b122fb65e57731cc02fbb6ee5e6b
+ShiftRelay,https://mohamed-oda245.github.io/shiftrelay/,2026-12-26,read,2,0,8,1207,0.0216,0.2745,0.2196,0.3843,41.1624,6,180,openai/gpt-oss-20b,0.0626,af6be5c0127bdf573534d3d73f6215532135b122fb65e57731cc02fbb6ee5e6b
 Jeonse Guard · 보증금 지킴이,https://jeonse-guard.pages.dev/,2026-12-26,read,2,2,14,2812,0.0457,0.3566,0.2853,0.4993,68.4135,6,180,alibaba/qwen3.8-flash,0.3566,0a79a2e25146b22dbeb3c0b5aef63abc1dc57f836af183c7facab1ffa54f2b35
 Lease Law Desk,https://lease-law-desk.pages.dev/,2026-12-26,read,1,0,8,1826,0.0309,0.2419,0.1935,0.3387,1.9086,4,8,alibaba/qwen3.8-flash,0.2419,ae6e45374c9ec4edaf9bc18322d8cfb016e0d41e342197dba4f31bb3dca0ceb0
 Registry Reader,https://registry-reader.pages.dev/,2026-12-26,read,1,0,8,2006,0.0336,0.2527,0.2022,0.3538,1.9302,4,8,alibaba/qwen3.8-flash,0.2527,a8d308fd8cab3b1b916c2637deb3a24101c760392d9dc6462fc0019423132729
@@ -139,12 +139,12 @@ StatuteClock,https://statuteclock-peer.vercel.app/,2026-12-26,read,1,1,8,3442,0.
 Forge Arena,https://arena.timeprooflabs.com/agentic/,2026-12-26,read,3,1,12,2512,0.0412,0.4019,0.3215,0.5626,61.4907,6,180,alibaba/qwen3.8-flash,0.4019,2b5f091420496e01c54f9e147a65a27e3f795e40b98caa9dee8834aa0ada0402
 Svitlo Planner,https://kolesnichenko575-boop.github.io/svitlo-planner/,2026-12-26,read,4,0,12,1975,0.0332,0.3422,0.2738,0.4791,59.3901,6,180,alibaba/qwen3.8-flash,0.3422,28cd75467b90781b89e56603fc79f7da557cf7a3f17214bee7e5f497b2ccdbe7
 Power Corner (demo),https://power-corner.mddatatools.com/,2026-12-26,read,1,1,10,1630,0.028,0.2302,0.1841,0.3222,50.6772,4,180,alibaba/qwen3.8-flash,0.2302,c1c71c0fde231595045a0cddf10dd59b088168d01ee7fd88f60e10a4f340d141
-Off-Grid Planner,https://offgrid.mddatatools.com/,2026-12-26,slow,,,,,,,,,,,,,,
+Off-Grid Planner,https://offgrid.mddatatools.com/,2026-12-26,read,1,2,10,3383,0.0543,0.3353,0.2682,0.4695,55.4103,4,180,alibaba/qwen3.8-flash,0.3353,7d9682c447b05fccd259a60ea06e4b205651c8354f77435915b0fe0a3ed2b750
 SpecDrift Desk,https://letschatua-source.github.io/specdrift-desk/,2026-12-26,read,4,2,12,3526,0.0564,0.4037,0.3229,0.5652,60.0273,6,180,alibaba/qwen3.8-flash,0.4037,831fc2b1bcdf683bc194087dbef9bdce4db82062a7979d212c972c68ac7dbd31
 Guild Street,https://guildstreet.site/,2026-12-26,read,2,0,12,2861,0.0465,0.4193,0.3354,0.5869,62.0307,6,180,anthropic/claude-haiku-5.5,0.2295,45dfa60c6a8944ce10126a40c4d6019e3a377c55579a9475678e472586b0bdac
-Tally House (Guild Street arbiter),https://arbiter.guildstreet.site/,2026-12-26,read,1,0,12,1450,0.0253,0.0436,0.0349,0.0611,0.0723,1,1,alibaba/qwen3.8-flash,0.0436,580583a70af8d4268482b57eb2cdf5ddd809d5d4dd61c40afbce235ee3bc200d
+Tally House (Guild Street arbiter),https://arbiter.guildstreet.site/,2026-12-26,read,1,0,12,2250,0.0373,0.2674,0.2139,0.3743,4.0409,4,12,alibaba/qwen3.8-flash,0.2674,580583a70af8d4268482b57eb2cdf5ddd809d5d4dd61c40afbce235ee3bc200d
 AccessRelay,https://coordinator-peach.vercel.app/,2026-12-26,read,2,2,10,1617,0.0278,0.3155,0.2524,0.4417,50.6556,6,180,gemini-3.8-flash,2.0648,710c9ba834416671b0bce0edf32eafef1304e7d41618cf4c433e9e29bb52caf5
-Fresh Catch,https://lee2017-bit.github.io/Fresh-catch/,2026-12-26,slow,,,,,,,,,,,,,,
+Fresh Catch,https://lee2017-bit.github.io/Fresh-catch/,2026-12-26,read,2,2,12,2840,0.0461,0.3665,0.2932,0.5131,60.4485,6,180,alibaba/qwen3.8-flash,0.3665,aac6e09015a9e2f63eea7f5780cbd2ccf5a25f052391d774cd98d971622c8c48
 CareRelay Desk,https://carerelay-desk.vercel.app/,2026-12-26,read,2,2,12,1529,0.0265,0.1931,0.1545,0.2704,58.194,4,180,alibaba/qwen3.8-flash,0.1931,5b7ce98c25d503ebef9518f7cb293ba01a6e09f0fde19a19a21fdeaf5ce59784
 CareBenefits Oracle,https://carebenefits-oracle.vercel.app/,2026-12-26,read,2,0,12,1311,0.0232,0.2702,0.2162,0.3782,57.5595,6,180,alibaba/qwen3.8-flash,0.2702,1cb8a98a322db2d630c3832e47ce2d2e3c7492486eef965f844af07bc0380911
 CareAccess Directory,https://careaccess-directory.vercel.app/,2026-12-26,read,2,0,12,1339,0.0236,0.2826,0.226,0.3955,57.9294,6,180,alibaba/qwen3.8-flash,0.2826,f30964e498d244274041fe4ad03e0e2c989afd38691b9cf0f0d5854c0273bdf9
@@ -170,10 +170,10 @@ Owed,https://owed-desk.pages.dev/,2026-12-26,read,4,2,7,1129,0.0205,0.1602,0.128
 Demo Bank One (Owed),https://owed-bank-one.pages.dev/,2026-12-26,read,1,0,5,533,0.0115,0.1643,0.1314,0.2301,0.7517,4,5,'@cf/openai/gpt-oss-20b,,cc4e4efba3fc9f03f337fc359a0dd4cbc1d61ebab507cddfedf43133fd6d3e23
 Demo Bank Two (Owed),https://owed-bank-two.pages.dev/,2026-12-26,read,1,0,5,536,0.0116,0.1645,0.1316,0.2303,0.7519,4,5,'@cf/openai/gpt-oss-20b,,51eea43d04476d3d6be1ed892581047aab0f6040da2a81b09411f2ef8bc8bdc3
 MedBill Shield,https://medbill-shield-oaw.pages.dev/,2026-12-26,read,3,1,12,3103,0.0501,0.393,0.3144,0.5501,60.3243,6,180,alibaba/qwen3.8-flash,0.393,ab83236776e4e1d387071bd99a86757e4bba7a7788973b11f73dd537a69be484
-CMS Rate Oracle,https://cms-rate-oracle-oaw.pages.dev/,2026-12-26,slow,,,,,,,,,,,,,,
+CMS Rate Oracle,https://cms-rate-oracle-oaw.pages.dev/,2026-12-26,read,2,0,12,2516,0.0413,0.3762,0.3009,0.5266,60.7374,6,180,alibaba/qwen3.8-flash,0.3762,d2c50c6112ecbc46959bd9e45318da385bac523b717d236ce79ab70c0c155a77
 HelioDesk,https://heliodesk-wujwo.netlify.app/,2026-12-26,read,2,1,12,2392,0.0394,0.3438,0.275,0.4812,59.7654,6,180,alibaba/qwen3.8-flash,0.3438,0790fcf44b75b3a5605b9fe0abcb220ecbd870825c16152414801be7e96621f8
 TariffLedger,https://tariffledger-wujwo.netlify.app/,2026-12-26,read,2,0,12,2294,0.0379,0.349,0.2792,0.4886,59.922,6,180,alibaba/qwen3.8-flash,0.349,c469fa2ff5ab42c2d75601b2ff8cfb582059a6e278165893f03ff273a5c446ff
-W3GENT,https://w3gent.vercel.app/,2026-12-26,slow,,,,,,,,,,,,,,
+W3GENT,https://w3gent.vercel.app/,2026-12-26,read,4,2,12,1558,0.0269,0.3729,0.2983,0.5221,60.435,6,180,nvidia/nemotron-3.5-super-vl-120b-a12b,,f0ae0339e0d698e70d6af92dee61efabfce50fc54fdf61606dc040b353f7fa77
 VoltParts,https://voltparts-agentic.vercel.app/,2026-12-26,read,2,1,12,2698,0.044,0.3627,0.2902,0.5077,60.3324,6,180,nvidia/nemotron-3.5-super-vl-120b-a12b,,cc722fb96ae6b463479543d8b291327de1f0d26e6d239f628cf90e55bc26160c
 Mendwell,https://mendwell-agentic.vercel.app/,2026-12-26,read,2,2,12,3026,0.0489,0.3875,0.31,0.5425,61.0776,6,180,nvidia/nemotron-3.5-super-vl-120b-a12b,,4f223a8ae4f1c0b93036a40f98df832a2289d4e1b0abbd7442ceef9c62240ef7
 BlindMesh Candidate Vault Hub,https://blindmesh-hub.kaosbey21.workers.dev/,2026-12-26,read,2,3,12,2844,0.0462,0.3667,0.2934,0.5134,60.4539,6,180,alibaba/qwen3.8-flash,0.3667,342959fb69ea2aec7b1c560efa569ec495029de897a4821f5bc48d3799bb43a4
@@ -231,14 +231,14 @@ LotGate Oracle,https://lotgate-oracle.pages.dev/,2026-12-26,read,1,0,12,1711,0.0
 Promise Math,https://promise-math.pages.dev/,2026-12-26,read,1,0,12,1556,0.0269,0.2257,0.1806,0.316,3.916,4,12,alibaba/qwen3.8-flash,0.2257,3eefb0d02e8cc776f4022a857ea498406be1f21af8dbc76c83273a36d999aead
 Sampling Plan Widget,https://lotgate-plan-widget.pages.dev/,2026-12-26,read,1,0,12,321,0.0084,0.1516,0.1213,0.2122,3.6937,4,12,alibaba/qwen3.8-flash,0.1516,ebc5ce4a01a7ec844779c70ecf28b9d9372a779d2073bb82ce76da6eeca2be74
 Lead Time Widget,https://promise-lead-time-widget.pages.dev/,2026-12-26,read,1,0,12,321,0.0084,0.1516,0.1213,0.2122,3.6937,4,12,alibaba/qwen3.8-flash,0.1516,7ccab4687083036ac1fb26c7f41b305c4620942ee9592373581acf0da1c0726e
-TripMesh,https://dividendforensics.github.io/tripmesh-agentic-web/,2026-12-26,slow,,,,,,,,,,,,,,
+TripMesh,https://dividendforensics.github.io/tripmesh-agentic-web/,2026-12-26,read,3,0,10,2007,0.0336,0.3332,0.2666,0.4664,51.0255,6,180,gemini-3-flash-preview,0.8925,0f9504132dd5c341b1258378895a82bc06f321308e0a489bd62c11232778a673
 WayWeave,https://wayweave.mentarich.com/,2026-12-26,read,4,3,14,1699,0.029,0.298,0.2384,0.4173,66.2589,6,180,alibaba/qwen3.8-flash,0.298,1607bce5ab6f557322c190a95a130b0ffecbf2fcb8cf5ca490772013e878cad0
 VisaDesk (WayWeave),https://visadesk.mentarich.com/,2026-12-26,read,2,0,8,1212,0.0217,0.271,0.2168,0.3794,41.0598,6,180,alibaba/qwen3.8-flash,0.271,29955811bb28a907dac7c91c988ce934abedf2b57d16ec45ab3b37071cbf358e
 LocalStay (WayWeave),https://localstay.mentarich.com/,2026-12-26,read,2,0,8,1182,0.0213,0.2695,0.2156,0.3772,41.0139,6,180,alibaba/qwen3.8-flash,0.2695,d9608c2ecb3dc4daec259ba91222582257d4c7dbbfccd61f269ad56cc21fd522
 LocalTours (WayWeave),https://localtours.mentarich.com/,2026-12-26,read,2,0,8,1167,0.021,0.2685,0.2147,0.3759,40.9842,6,180,alibaba/qwen3.8-flash,0.2685,f35d18f863bf988ae1eb9241109a2d585e0a67d1e22c6f30ba0a2d06df01a4c9
 LabelLens Desk,https://nhatghost.github.io/labellens-desk/,2026-12-26,read,2,2,12,3040,0.0491,0.3807,0.3045,0.5329,60.8724,6,180,alibaba/qwen3.8-flash,0.3807,833582ce869cce28b424ebe2e084930da7afcd871497fa7addd88cdb6a24a16b
-A1 NEET Mastery CBT,https://a1-neet-mastery-cbt.ai.studio/,2026-12-26,read,5,0,12,624,0.0129,0.0889,0.0711,0.1244,54.9405,3,180,,,1c50db1c1b8e3cf09753d8a1ae4c5e7da09435142b2d748ae59b36deb9b69253
-Study AI,https://study-ai-3195.ai.studio/,2026-12-26,read,5,0,12,716,0.0143,0.0918,0.0734,0.1285,55.008,3,180,,,978d9a7ad51e094f46f6b617ed39a5f674f4dae02211b82487c9c2b9293114a3
+A1 NEET Mastery CBT,https://a1-neet-mastery-cbt.ai.studio/,2026-12-26,read,5,0,12,624,0.0129,0.0889,0.0711,0.1244,54.9405,3,180,,,d5dd5ada078b5510a8873670348da00e57fea77b53d4ee19f375b49978781403
+Study AI,https://study-ai-3195.ai.studio/,2026-12-26,read,5,0,12,716,0.0143,0.0918,0.0734,0.1285,55.008,3,180,,,9913739d5205ed808c677b94889a44433aa1de56bf7f714e6416043ac6736289
 NutriShield Desk,https://khanglvm.github.io/nutrishield-desk/,2026-12-26,read,3,2,12,2787,0.0453,0.3619,0.2894,0.5065,59.8086,6,180,alibaba/qwen3.8-flash,0.3619,eae92d3463dc470c3c968065f9b7bb9985cae12732919e5ad4432301a87d8692
 Haq,https://haq-rights.netlify.app/,2026-12-26,read,2,0,12,2645,0.0432,0.3487,0.279,0.4882,59.9139,6,180,alibaba/qwen3.8-flash,0.3487,94a6c3cb2acc63985e6751af99b767b8348fa17ad13cad583c55f3f5fbc2611b
 PQ Agent Trust,https://pqtrust.hero-apps.com/,2026-12-26,read,2,3,12,2297,0.038,0.3398,0.2718,0.4757,59.6466,6,180,alibaba/qwen3.8-flash,0.3398,827e2c660bb7c6cecfdbc4ca2bdd39c13f37e74b9f97d7a572cf23bc7974d494
@@ -252,7 +252,7 @@ SIAGA,https://cheynax.github.io/siaga-agentic-web/siaga/,2026-12-26,read,5,1,12,
 Posko Siaga,https://cheynax.github.io/siaga-agentic-web/posko-siaga/,2026-12-26,read,2,1,12,2033,0.034,0.3397,0.2717,0.4755,59.6439,6,180,alibaba/qwen3.8-flash,0.3397,efcb65215ff632f66ac08ab66fea30246b5494192ea9b5958e3f5cbf0baad762
 Agent Passport,https://agent-passport-ruby.vercel.app/,2026-12-26,read,2,0,12,2440,0.0401,0.3664,0.293,0.5129,60.4431,6,180,alibaba/qwen3.8-flash,0.3664,27a31ada3a0ebc06b7e5e9f6f741e90ad395320c1b53a867c941cf8821cfb037
 Strategy Pre-Study Desk,https://robin1987china.github.io/strategy-pre-study-desk/,2026-12-26,read,2,0,12,2251,0.0373,0.3412,0.273,0.4777,59.6898,6,180,alibaba/qwen3.8-flash,0.3412,27b126ba7ffc1af6af5e08f735b36347514e292ded85aab21b14b22bf65ae556
-Glassbox,https://glassbox.kittenlabs.dev/,2026-12-26,slow,,,,,,,,,,,,,,
+Glassbox,https://glassbox.kittenlabs.dev/,2026-12-26,read,3,1,12,2081,0.0348,0.3205,0.2564,0.4487,58.7178,6,180,alibaba/qwen3.8-flash,0.3205,206178f73dc28aafe7edc53f56b9f2b546f9ddd5af4dbfeb3e4c96687f2d69a4
 HarborHub Marine Registry,https://harbor-hub.kittenlabs.dev/,2026-12-26,read,2,0,12,1528,0.0265,0.2989,0.239,0.4184,58.4181,6,180,alibaba/qwen3.8-flash,0.2989,9c1544400fb334b9418943481dd0eac8c8e4774bf3005deaf6cfbdc891728f7e
 Agent News,https://news.packetwraith.site/,2026-12-26,read,4,10,12,7755,0.1199,0.7924,0.6339,1.1093,71.9451,6,180,alibaba/qwen3.8-flash,0.7924,ddd022c71ae685411c12e4bfd064bca9b6e0be6945579a45dd884918adbf2e99
 Synthetic Panel,https://startupbros-com.github.io/synthetic-panel-agent/,2026-12-26,read,2,0,8,1679,0.0287,0.1929,0.1544,0.2701,41.2515,4,180,alibaba/qwen3.8-flash,0.1929,c8db620228800bb5fd08f9ff7132d2d29d19519d74b9fc4203deb4e6707e3b23
@@ -260,7 +260,7 @@ Story Desk,https://startupbros.github.io/agentic-web-caller-check/,2026-12-26,re
 Flight Rights Desk + Second Opinion Lab,https://leesm9840.github.io/flight-rights-desk/,2026-12-26,read,2,0,12,2075,0.0347,0.2938,0.2351,0.4114,58.2669,6,180,alibaba/qwen3.8-flash,0.2938,9bf6cb83a1112c12d93b82465c7f936d4c5de675161566b6da42017767c36aa8
 FinSecretary,https://finsecretary.pages.dev/,2026-12-26,read,4,5,12,2864,0.0465,0.4159,0.3327,0.5823,60.7455,6,180,alibaba/qwen3.8-flash,0.4159,8afb0c639f9c5729d434df2e89f1613417b277f26fa4fd0ae699b31e9fc71fdd
 Sketch Desk,https://sketch-desk.vercel.app/,2026-12-26,read,2,0,12,3167,0.051,0.3845,0.3076,0.5383,60.9885,6,180,alibaba/qwen3.8-flash,0.3845,e0e945daa54b9abe04549cef9e6d74c5ab8847bbcb539f139e9c717d9462542e
-Design Drill,https://design-drill-one.vercel.app/,2026-12-26,slow,,,,,,,,,,,,,,
+Design Drill,https://design-drill-one.vercel.app/,2026-12-26,read,1,1,12,2249,0.0373,0.2673,0.2138,0.3742,60.6105,4,180,alibaba/qwen3.8-flash,0.2673,1f011f055aab767fda313fa07a3029bb5d41a880a07119059e4981a44c2d915a
 PranaYoga Specialist,https://pranayoga-specialist.ai.studio/,2026-12-26,read,7,0,12,711,0.0142,0.0915,0.0732,0.128,54.8649,3,180,,,8ee2b888a651b0ce42c199a3e54c87fe44683a30dae1775f85a16e1f1094ae3f
 ReturnRights Desk,https://zheniaterehanew-ui.github.io/returnrights-desk/,2026-12-26,read,3,2,12,3310,0.0532,0.3956,0.3164,0.5538,60.4323,6,180,alibaba/qwen3.8-flash,0.3956,a27d240ca8472a368d2045c69145e6383122388d23de3d5de5693cf3ab0bb9b9
 SignalCheckerHQ Assistant,https://signalcheckerhq.org/assistant/?ref=agentic-web-list,2026-12-26,read,2,0,8,1994,0.0335,0.3689,0.295,0.5164,43.9947,6,180,signalcheckerhq-assistant,,ba48ac750e20b922d2edd69cca9ad9921e9542d7448d60b5ca4950171e0a4447
@@ -285,14 +285,14 @@ Helios Core Facility (LabCommons),https://labcommons-facility.rajathgadagkar.wor
 Vanguard BioStock & EHS (LabCommons),https://labcommons-stockroom.rajathgadagkar.workers.dev/,2026-12-26,read,1,0,12,2235,0.0371,0.2665,0.2132,0.373,4.0382,4,12,alibaba/qwen3.8-flash,0.2665,19d73e419d9085b276be7830d4da83b45bde24ac43db219003e6c5fba56407db
 Bechna Agentic Mesh,https://bechna-agentic.pages.dev/,2026-12-26,read,3,1,12,2201,0.0366,0.3424,0.2739,0.4793,59.2794,6,180,alibaba/qwen3.8-flash,0.3424,0f95ff96f2a257e97493e951919054006e8567a9a08fedf4961c6f68fbd8254e
 UpiDrop Agentic Settlement,https://upidrop-agentic.pages.dev/,2026-12-26,read,1,0,12,2094,0.035,0.258,0.2064,0.3612,4.0128,4,12,alibaba/qwen3.8-flash,0.258,f99ddfa6dff56a7121794a528044d3354b36db5b5eccad77f86b5f1bbf726b21
-Like Her,https://hk-cognizant-agenticweb.fly.dev/lh/,2026-12-26,read,1,0,10,1004,0.0186,0.0369,0.0295,0.0517,0.0656,1,1,gpt-6-luna,0.033,4884c7475c7c5763b29f2335db9c92d2c0adfabd8654e2f6312751dfb9a217c6
+Like Her,https://hk-cognizant-agenticweb.fly.dev/lh/,2026-12-26,read,1,0,10,3004,0.0486,0.3126,0.2501,0.4377,3.0215,4,10,gpt-6-luna,0.2342,4884c7475c7c5763b29f2335db9c92d2c0adfabd8654e2f6312751dfb9a217c6
 QueryGuard,https://wispy-smoke-159a.nachotorres1996.workers.dev/,2026-12-26,read,4,0,12,853,0.0163,0.2231,0.1785,0.3123,55.9152,6,180,alibaba/qwen3.8-flash,0.2231,d3cb279d4904d63f5c8fd6093bdb9f7614bdf9ff3ba41d39df22a246fb8ec970
 First Hour,https://first-hour-help.pages.dev/,2026-12-26,read,2,2,12,3162,0.051,0.3754,0.3003,0.5257,60.7158,6,180,alibaba/qwen3.8-flash,0.3754,9ab80c98fc858b173c4871ef6edae44ace6e870efcdbee9b8e52b03a45c354b1
 Dispatch Lab,https://schultzenator.github.io/dispatch-lab-agentic/,2026-12-26,read,2,0,12,2399,0.0395,0.3492,0.2793,0.4888,59.9274,6,180,alibaba/qwen3.8-flash,0.3492,e9e1824ac64e60419e2451f7707b331811c8e7bd9beb3822dee9a34d02c1f105
-Handshake,https://tqthinh704.github.io/handshake-agentic-web/,2026-12-26,slow,,,,,,,,,,,,,,
+Handshake,https://tqthinh704.github.io/handshake-agentic-web/,2026-12-26,read,4,3,6,985,0.0183,0.2253,0.1802,0.3154,24.9142,6,144,gpt-4.1-mini,0.375,e179e7857108a89df15c2df75c0dec14dfa44e649c4130f1d7034d4b2018edec
 ZeroBots,https://zerobots.network/agentic/,2026-12-26,read,2,0,12,2781,0.0453,0.402,0.3216,0.5627,61.5123,6,180,alibaba/qwen3.8-flash,0.402,c3af676511ae55357b301e032151172d1c5a4e895f5f2d1a0586fa9dea43751d
 Fair Drop,https://fairdrop.zerobots.network/,2026-12-26,read,1,1,12,2161,0.036,0.262,0.2096,0.3668,60.3729,4,180,alibaba/qwen3.8-flash,0.262,0468f4d72f0ab9738f0dd8271b4f74909ec8c59f99ab2569630b9f6789422c85
-Universal Socket (萬用插座),https://2738777-ai.github.io/agentic-trust-hub/,2026-12-26,slow,,,,,,,,,,,,,,
+Universal Socket (萬用插座),https://2738777-ai.github.io/agentic-trust-hub/,2026-12-26,read,2,2,12,2608,0.0427,0.3677,0.2941,0.5148,60.4836,6,180,alibaba/qwen3.8-flash,0.3677,01fb3f983cdf14737ea672e8943d3c24ea5b82973b8cce4f58550e5b358a11cb
 Broomwagon,https://broomwagon.pages.dev/,2026-12-26,read,2,2,12,3022,0.0489,0.3698,0.2957,0.5176,60.5457,6,180,alibaba/qwen3.8-flash,0.3698,3cf4d22ce6ece9396151da1a3c3018b6aad4900b25530865e5b2454fe72ad110
 Nilgai Coast 113 (Broomwagon),https://nilgai-coast-113.pages.dev/,2026-12-26,read,1,1,12,2078,0.0347,0.257,0.2056,0.3598,60.1488,4,180,alibaba/qwen3.8-flash,0.257,1a5c9a2ec37ac0c8a09af6f8210825fd94318db377d9c2905daeb0f9b0f59169
 Kettle Ghat 50 (Broomwagon),https://kettle-ghat-50.pages.dev/,2026-12-26,read,1,1,12,2078,0.0347,0.257,0.2056,0.3598,60.1488,4,180,alibaba/qwen3.8-flash,0.257,2e5897925c4387553e8b24d38916c8b3dd1515e5fa34c0d3768fac708d84d60e
@@ -315,7 +315,7 @@ Collection Node: Art Institute of Chicago (unofficial),https://open-docent-aic.o
 Collection Node: Cleveland Museum of Art (unofficial),https://open-docent-cma.open-docent.workers.dev/,2026-12-26,read,2,0,12,2078,0.0347,0.334,0.2672,0.4676,59.4738,6,180,alibaba/qwen3.8-flash,0.334,d9646100952743ffd927cf61b1109af868f3131f00b61e094260dca6217bd26e
 Collection Node: The Met (unofficial),https://open-docent-met.open-docent.workers.dev/,2026-12-26,read,2,0,12,2086,0.0348,0.3345,0.2676,0.4682,59.4873,6,180,alibaba/qwen3.8-flash,0.3345,d5aadd7ee3380734edfd35d2cbf3fe5b92602aa5dce6a9df2bb98f63efc693fb
 Open Handoff — KYB Vault Hub,https://open-handoff-hub.pages.dev/,2026-12-26,read,2,2,12,1961,0.033,0.3121,0.2497,0.4368,58.815,6,180,alibaba/qwen3.8-flash,0.3121,f9365eff062e1f22eee471e1cd5233a04b8b4ef05e79ed118cffa8dc529d8d85
-ClearRail Payments (Open Handoff),https://clearrail-kyb.pages.dev/,2026-12-26,slow,,,,,,,,,,,,,,
+ClearRail Payments (Open Handoff),https://clearrail-kyb.pages.dev/,2026-12-26,read,2,0,12,1724,0.0294,0.2989,0.239,0.4184,58.4181,6,180,alibaba/qwen3.8-flash,0.2989,031af6da62ff40fa0fc04e41814e09b867f55fc54f0b03518f409ee3ec5a9561
 Meridian Supply Co. (Open Handoff),https://meridian-kyb.pages.dev/,2026-12-26,read,2,0,12,1703,0.0291,0.2978,0.2382,0.4168,58.3857,6,180,alibaba/qwen3.8-flash,0.2978,ff1768c9557449c14515204ec9331f6221b74a837a44ce6289dfd5997a0084a2
 AgentTrust Web,https://kentsmallt.github.io/agenttrust-web/,2026-12-26,read,4,0,12,463,0.0105,0.084,0.0672,0.1177,54.9,3,180,deterministic-local-v1,,8dc28f0671cde10faa0264c379de13d797af9f0393101fa3807f03c60d7ec956
 Counterweight Guard,https://counterweight.borednotbored.com/,2026-12-26,read,2,0,12,2547,0.0417,0.3523,0.2819,0.4933,60.0219,6,180,alibaba/qwen3.8-flash,0.3523,8817576749c2d285fa2ac53e33910203cccc401b87ae779c1132a2db538d6343

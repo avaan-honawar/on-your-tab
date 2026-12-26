@@ -6,9 +6,11 @@
 //
 // Nothing is downloaded and nothing is minified. The meter is one readable file.
 
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { record } from "./record.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = resolve(ROOT, "site");
@@ -69,22 +71,59 @@ export function meterFile(load = read) {
   });
 }
 
-export function outputs() {
+/** The price list the page loads: what each site's price depends on, and nothing else. */
+export function priceIndex() {
+  const { date, listed, read: count, common_model, sites } = JSON.parse(read("prices/sites.json"));
+  const rows = sites.filter((site) => site.ok).map(({ name, page, agent, partners, model, shape }) => JSON.stringify({ name, page, agent, partners, model, shape }));
+  return `{"date":"${date}","listed":${listed},"read":${count},"common_model":"${common_model}","sites":[\n${rows.join(",\n")}\n]}\n`;
+}
+
+/** The page's own address, in the three tags that must hold a full one. */
+export function withAddress(html, address) {
+  const { href } = new URL(address);
+  if (!href.endsWith("/")) throw new Error("The address must end with a slash.");
+  return html
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${href}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${href}`)
+    .replace(/(<meta property="og:image" content=")[^"]*/, `$1${href}og.png`);
+}
+
+export async function outputs(address = JSON.parse(readFileSync(resolve(ROOT, "site.config.json"), "utf8")).address) {
   const files = new Map([["meter/src/snapshot.js", snapshot()]]);
   files.set("meter/on-your-tab.js", meterFile((path) => files.get(path) ?? read(path)));
+  files.set("prices/index.json", priceIndex());
+  files.set("demo/run.json", `${JSON.stringify(await record(JSON.parse(read("prices/models.json")).models))}\n`);
+  files.set("index.html", withAddress(read("index.html"), address));
   return files;
 }
 
-function main() {
+/**
+ * The agent network is built by the official tool, which is not part of this project. Get
+ * it from https://github.com/cognizant-ai-labs/agentic-web and give its folder in
+ * AGENTIC_WEB. Without it, the network files stay as they are.
+ */
+function buildNetwork(check) {
+  const official = resolve(process.env.AGENTIC_WEB || resolve(ROOT, "../_reference/agentic-web"), "skills/agentify-website/scripts/build_network.mjs");
+  if (!existsSync(official)) return console.log("The official build tool was not found, so the network files were left as they are.");
+  const { status, stdout, stderr } = spawnSync(process.execPath, [official, resolve(SITE, "on_your_tab.hocon"), "--manifest", resolve(SITE, "agent-manifest.json"), ...(check ? ["--check"] : [])], { encoding: "utf8" });
+  const notes = `${stdout}${stderr}`.split("\n").filter((line) => /^(WARNING|ERROR|FAIL|OK)/.test(line));
+  console.log(["Agent network:", ...notes].join("\n  "));
+  if (status !== 0) process.exit(status || 1);
+}
+
+async function main() {
   const check = process.argv.includes("--check");
+  const at = process.argv.indexOf("--address");
+  if (at > 0) writeFileSync(resolve(ROOT, "site.config.json"), `${JSON.stringify({ address: new URL(process.argv[at + 1]).href }, null, 2)}\n`);
   let stale = 0;
-  for (const [path, text] of outputs()) {
+  for (const [path, text] of await outputs()) {
     const same = existsSync(resolve(SITE, path)) && read(path) === text;
     if (check && !same) { console.error(`out of date: site/${path}`); stale += 1; }
     if (!check && !same) { writeFileSync(resolve(SITE, path), text); console.log(`wrote site/${path} (${Math.round(text.length / 102.4) / 10} KB)`); }
   }
+  buildNetwork(check);
   if (stale) process.exit(1);
   console.log(check ? "Everything is up to date." : "Done.");
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
