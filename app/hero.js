@@ -223,7 +223,7 @@ export function startHero({ recorded, onRun }) {
     phase = receipt.stopped ? "stopped" : "done";
     drawRows();
     wake();
-    onRun?.(mine.ledger.current);
+    onRun?.({ limit, spent: receipt.spent_cents, steps: plates.map(({ hold, money }) => [hold.asker.agent, money / CENT]), lines: receipt.lines });
   }
 
   button.addEventListener("click", ask);
