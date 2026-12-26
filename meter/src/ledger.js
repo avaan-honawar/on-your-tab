@@ -54,11 +54,13 @@ export class Ledger {
   // --- questions ---------------------------------------------------------------------
 
   /** The question with this id, started now if it is new. */
-  question(id) {
+  question(id, { simulated = false } = {}) {
     let found = this.questions.find((question) => question.id === id);
+    if (found && simulated) found.simulated = true;
     if (!found) {
       if (this.current && !this.current.endedAt) this.current.endedAt = Date.now();
       found = newQuestion(id, this.limit);
+      found.simulated = simulated; // no AI model is called and no money is spent
       this.questions.push(found);
       while (this.questions.length > 30) this.questions.shift();
       this.current = found;
@@ -195,9 +197,12 @@ export class Ledger {
     const line = this.line(question, asker);
     line.active -= 1;
     line.live = this.liveOf(question, asker);
+    hold.cost = 0;
+    hold.cut = cut;
     if (usage) {
       // If the provider says it charged more than its price list, believe the provider.
       const money = Math.max(costOf(price, usage), usage.charged || 0);
+      hold.cost = money;
       question.spent += money;
       line.money += money;
       line.input += usage.input;
@@ -236,6 +241,7 @@ export class Ledger {
       limit: question.limit === Infinity ? null : question.limit,
       spent: question.spent,
       calls: question.calls,
+      simulated: Boolean(question.simulated),
       stopped: question.stopped ? { who: question.stopped.who, site: question.stopped.site, partner: question.stopped.partner } : null,
       estimated: [...question.lines.values()].some((line) => line.estimated > 0),
       lines: [...question.lines.values()].filter((line) => line.calls || line.stopped).map(({ agent, network, site, partner, front, calls, input, output, cached, money, estimated, refused, stopped }) => ({ agent, network, site, partner, front, calls, input, output, cached, money, estimated, refused, stopped })),

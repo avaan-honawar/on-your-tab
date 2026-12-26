@@ -1,0 +1,80 @@
+// Where the meter gets its prices.
+//
+// 1. A price the visitor typed in for a model.
+// 2. OpenRouter's public list, read once when the first question is asked. The request
+//    is for the whole list, so it does not tell anyone which model is used. It carries no
+//    key, no cookies and no page address.
+// 3. A small copy of common prices that ships with the meter, for when the list cannot
+//    be reached. The panel then says how old the price is.
+
+import { LIST_URL, findPrice, isOwnComputer, readPriceList } from "../../lib/prices.js";
+
+const PATIENCE = 2500; // milliseconds to wait for the live list when the copy already has a price
+const LONGEST = 15_000; // and when it does not
+
+export class PriceBook {
+  constructor({ copy = { date: "", models: {} }, fetchList = null, store = null, url = LIST_URL } = {}) {
+    this.copy = copy;
+    this.fetchList = fetchList; // the page's own fetch, or null to stay offline
+    this.store = store;
+    this.url = url;
+    this.live = null;
+    this.found = new Map(); // model -> how its price was found, for the panel
+    this.own = readOwn(store);
+  }
+
+  /** The visitor's price for a model, in dollars per million tokens. */
+  setPrice(model, { input, output }) {
+    for (const value of [input, output]) if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 10_000) throw new TypeError("A price is dollars per million tokens, zero or more.");
+    this.own[model] = { input, output };
+    this.found.delete(model);
+    try { this.store?.setItem("on-your-tab-prices", JSON.stringify(this.own)); } catch { /* private windows may refuse */ }
+  }
+
+  /** Read the live list, once. Resolves to the table, or null when it cannot be read. */
+  load() {
+    if (!this.fetchList) return Promise.resolve(null);
+    this.loading ??= this.fetchList(this.url, { credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(LONGEST) })
+      .then((response) => { if (!response.ok) throw new Error(`price list: ${response.status}`); return response.json(); })
+      .then((json) => {
+        const table = json?.models && !json.data ? json.models : readPriceList(json);
+        if (!Object.keys(table).length) throw new Error("price list: empty");
+        this.live = { table, date: json?.date || new Date().toISOString().slice(0, 10) };
+        return table;
+      })
+      .catch((error) => { console.info("On Your Tab uses its own copy of the prices.", error?.message || ""); return null; });
+    return this.loading;
+  }
+
+  async priceOf(model, address = "") {
+    const name = String(model || "");
+    if (Object.hasOwn(this.own, name)) {
+      const { input, output } = this.own[name];
+      const price = { input: Math.ceil(input * 1e6), output: Math.ceil(output * 1e6), perCall: 0, maxOutput: null, thinks: false };
+      price.cacheRead = price.cacheWrite = price.input;
+      return this.note(name, { id: name, how: "typed", price }, "");
+    }
+    if (isOwnComputer(address)) return this.note(name, findPrice({}, name || "model", address), "");
+    const spare = findPrice(this.copy.models, name, address);
+    if (!this.live) await Promise.race([this.load(), new Promise((resolve) => setTimeout(resolve, spare ? PATIENCE : LONGEST))]);
+    const live = this.live && findPrice(this.live.table, name, address);
+    if (live) return this.note(name, live, this.live.date);
+    return spare ? this.note(name, spare, this.copy.date) : null;
+  }
+
+  note(model, found, date) {
+    this.found.set(model, { id: found.id, how: found.how, date, live: Boolean(this.live && date === this.live.date), input: found.price.input, output: found.price.output });
+    return found.price;
+  }
+}
+
+function readOwn(store) {
+  try {
+    const saved = JSON.parse(store?.getItem("on-your-tab-prices") || "{}");
+    const own = {};
+    for (const [model, price] of Object.entries(saved)) {
+      if ([price?.input, price?.output].every((value) => typeof value === "number" && Number.isFinite(value) && value >= 0)) own[model] = { input: price.input, output: price.output };
+    }
+    return own;
+  } catch { return {}; }
+}
