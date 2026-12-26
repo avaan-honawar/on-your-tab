@@ -66,13 +66,21 @@ function formatMoney(pico) {
   return `$${Math.round(dollars).toLocaleString("en-US")}`;
 }
 
+/** An estimate, with no more digits than it deserves: "0.29¢", "2.1¢", "58¢", "$1.80". */
+function formatEstimate(pico) {
+  if (!Number.isFinite(pico) || pico < CENT / 100) return formatMoney(pico);
+  const cents = Number((pico / CENT).toPrecision(2));
+  if (cents >= 100) return cents >= 10_000 ? `$${(cents / 100).toLocaleString("en-US")}` : `$${(cents / 100).toFixed(2)}`;
+  return `${cents < 1 ? cents.toFixed(cents < 0.1 ? 3 : 2).replace(/^(0\.0\d)0$/, "$1") : cents}¢`;
+}
+
 /** A limit, without trailing zeros: "2¢", "2.5¢", "$1". */
 function formatLimit(pico) {
   const cents = pico / CENT;
   if (cents >= 100) return `$${Number((cents / 100).toFixed(2))}`;
   return `${Number(cents.toFixed(2))}¢`;
 }
-return { DOLLAR, CENT, picoFromDollars, picoFromCents, formatMoney, formatLimit };
+return { DOLLAR, CENT, picoFromDollars, picoFromCents, formatMoney, formatEstimate, formatLimit };
 })();
 
 // ----- lib/prices.js -----
@@ -1170,11 +1178,11 @@ const PATIENCE = 2500; // milliseconds to wait for the live list when the copy a
 const LONGEST = 15_000; // and when it does not
 
 class PriceBook {
-  constructor({ copy = { date: "", models: {} }, fetchList = null, store = null, url = LIST_URL } = {}) {
+  constructor({ copy = { date: "", models: {} }, fetchList = null, store = null, urls = [LIST_URL] } = {}) {
     this.copy = copy;
     this.fetchList = fetchList; // the page's own fetch, or null to stay offline
     this.store = store;
-    this.url = url;
+    this.urls = urls; // tried in this order: the public list, or a site's own dated copy of it
     this.live = null;
     this.found = new Map(); // model -> how its price was found, for the panel
     this.own = readOwn(store);
@@ -1188,18 +1196,23 @@ class PriceBook {
     try { this.store?.setItem("on-your-tab-prices", JSON.stringify(this.own)); } catch { /* private windows may refuse */ }
   }
 
-  /** Read the live list, once. Resolves to the table, or null when it cannot be read. */
+  /** Read a full list, once. Resolves to the table, or null when none can be read. */
   load() {
-    if (!this.fetchList) return Promise.resolve(null);
-    this.loading ??= this.fetchList(this.url, { credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(LONGEST) })
-      .then((response) => { if (!response.ok) throw new Error(`price list: ${response.status}`); return response.json(); })
-      .then((json) => {
-        const table = json?.models && !json.data ? json.models : readPriceList(json);
-        if (!Object.keys(table).length) throw new Error("price list: empty");
-        this.live = { table, date: json?.date || new Date().toISOString().slice(0, 10) };
-        return table;
-      })
-      .catch((error) => { console.info("On Your Tab uses its own copy of the prices.", error?.message || ""); return null; });
+    this.loading ??= (async () => {
+      for (const url of this.fetchList ? this.urls : []) {
+        try {
+          const response = await this.fetchList(url, { credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(LONGEST) });
+          if (!response.ok) throw new Error(`error ${response.status}`);
+          const json = await response.json();
+          const saved = Boolean(json?.models && !json.data);
+          const table = saved ? json.models : readPriceList(json);
+          if (!Object.keys(table).length) throw new Error("the list is empty");
+          this.live = { table, date: json.date || new Date().toISOString().slice(0, 10), live: !saved };
+          return table;
+        } catch (error) { console.info(`On Your Tab could not read ${url}: ${error?.message || error}`); }
+      }
+      return null;
+    })();
     return this.loading;
   }
 
@@ -1209,18 +1222,18 @@ class PriceBook {
       const { input, output } = this.own[name];
       const price = { input: Math.ceil(input * 1e6), output: Math.ceil(output * 1e6), perCall: 0, maxOutput: null, thinks: false };
       price.cacheRead = price.cacheWrite = price.input;
-      return this.note(name, { id: name, how: "typed", price }, "");
+      return this.note(name, { id: name, how: "typed", price });
     }
-    if (isOwnComputer(address)) return this.note(name, findPrice({}, name || "model", address), "");
+    if (isOwnComputer(address)) return this.note(name, findPrice({}, name || "model", address));
     const spare = findPrice(this.copy.models, name, address);
     if (!this.live) await Promise.race([this.load(), new Promise((resolve) => setTimeout(resolve, spare ? PATIENCE : LONGEST))]);
     const live = this.live && findPrice(this.live.table, name, address);
-    if (live) return this.note(name, live, this.live.date);
-    return spare ? this.note(name, spare, this.copy.date) : null;
+    if (live) return this.note(name, live, this.live);
+    return spare ? this.note(name, spare, this.copy) : null;
   }
 
-  note(model, found, date) {
-    this.found.set(model, { id: found.id, how: found.how, date, live: Boolean(this.live && date === this.live.date), input: found.price.input, output: found.price.output });
+  note(model, found, { date = "", live = false } = {}) {
+    this.found.set(model, { id: found.id, how: found.how, date, live, input: found.price.input, output: found.price.output });
     return found.price;
   }
 }
@@ -1737,9 +1750,10 @@ const main = (() => {
 //   data-limit="5"        cents a question may cost to begin with, or "none"
 //   data-corner="right"   which bottom corner the pill sits in
 //   data-look="dark"      "light", "dark" or "auto"
-//   data-prices="…"       another address for the price list
+//   data-prices="…"       your own copy of the price list, for when the public one is down
 //   data-panel="none"     no pill: draw your own with window.onYourTab
 
+const { LIST_URL } = prices;
 const { createMeter, publicFace } = meter;
 const { PriceBook } = pricebook;
 const { mountPanel, paint } = panel;
@@ -1750,8 +1764,8 @@ function start(page) {
   const options = page.document?.currentScript?.dataset || {};
   const store = storage(page);
   const nativeFetch = page.fetch.bind(page);
-  const url = options.prices ? new URL(options.prices, page.document.baseURI).href : undefined;
-  const book = new PriceBook({ copy: SNAPSHOT, fetchList: nativeFetch, store, url });
+  const urls = [LIST_URL, ...(options.prices ? [new URL(options.prices, page.document.baseURI).href] : [])];
+  const book = new PriceBook({ copy: SNAPSHOT, fetchList: nativeFetch, store, urls });
   const saved = readLimit(store?.getItem("on-your-tab-limit"));
   const meter = createMeter({ page, limit: saved !== undefined ? saved : readLimit(options.limit) ?? (options.limit === "none" ? null : 5), book });
 

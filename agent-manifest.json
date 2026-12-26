@@ -1,0 +1,82 @@
+{
+  "brand": "On Your Tab",
+  "networks": [
+    {
+      "name": "on_your_tab",
+      "front_man": "guide",
+      "hocon": "./on_your_tab.network.json",
+      "description": "Ask what a question to any agentic site costs, compare sites and models, set your limit, or have a receipt explained.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "What does one question to Rayo cost?",
+        "Which is cheaper to ask, Agent Atlas or Pricing Beacon?",
+        "What did my last question cost, and who spent it?",
+        "Set my limit to 2 cents a question.",
+        "Find a site that can explain a bank letter, and tell me what asking it would cost.",
+        "Can you pay my AI bill for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://akshit9162.github.io",
+    "https://pricing-beacon-hub.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "on_your_tab",
+    "front_man": "guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14181f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "on_your_tab",
+        "front_man": "guide",
+        "aliases": ["on_your_tab", "guide"],
+        "url": "on_your_tab"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_price",
+      "compare_sites",
+      "compare_models",
+      "search_price_list",
+      "show_price_check",
+      "get_limit",
+      "set_limit",
+      "get_receipt"
+    ]
+  }
+}

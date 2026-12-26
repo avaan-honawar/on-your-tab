@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "on_your_tab"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
