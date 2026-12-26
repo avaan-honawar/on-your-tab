@@ -4,7 +4,7 @@ import { Ledger, LimitReached } from "../site/meter/src/ledger.js";
 import { Gate } from "../site/meter/src/gate.js";
 import { Roster } from "../site/meter/src/who.js";
 import { costOf } from "../site/lib/prices.js";
-import { byteLength, estimateTokens } from "../site/lib/tokens.js";
+import { PER_MESSAGE, byteLength, estimateTokens, messageText } from "../site/lib/tokens.js";
 import { CENT } from "../site/lib/money.js";
 
 const PRICE = { input: 825_000, output: 4_125_000, cacheRead: 82_500, cacheWrite: 825_000, perCall: 0, maxOutput: 65_536, thinks: true };
@@ -16,12 +16,12 @@ const real = (body) => Math.max(1, Math.round(byteLength(JSON.stringify(body.mes
  * An honest provider: keeps to the cap it is given and reports what it used.
  * `replies(body, nth)` says how many tokens it would like to write.
  */
-function provider({ wants = () => 200, ignoresCap = false, silent = false, wait = 0, tool = false } = {}) {
+function provider({ wants = () => 200, ignoresCap = false, silent = false, wait = 0, steady = false, tool = false, count = real } = {}) {
   const calls = [];
   const answer = async (url, init) => {
     const body = JSON.parse(init.body);
     calls.push({ url, init, body });
-    if (wait) await new Promise((r) => setTimeout(r, wait * Math.random()));
+    if (wait) await new Promise((r) => setTimeout(r, steady ? wait : wait * Math.random()));
     init.signal?.throwIfAborted();
     const cap = ignoresCap ? Infinity : body.max_completion_tokens ?? body.max_tokens ?? Infinity;
     const wish = wants(body, calls.length);
@@ -30,7 +30,7 @@ function provider({ wants = () => 200, ignoresCap = false, silent = false, wait 
     const pieces = text.match(/.{1,400}/gs) || [];
     const chunks = pieces.map((content) => ({ model: body.model, choices: [{ delta: tool ? { tool_calls: [{ index: 0, function: { arguments: content } }] } : { content } }] }));
     chunks.push({ model: body.model, choices: [{ delta: {}, finish_reason: output < wish ? "length" : "stop" }] });
-    if (!silent) chunks.push({ choices: [], usage: { prompt_tokens: real(body), completion_tokens: output } });
+    if (!silent) chunks.push({ choices: [], usage: { prompt_tokens: count(body), completion_tokens: output } });
     chunks.push("data: [DONE]\n\n");
     return sse(chunks);
   };
@@ -170,7 +170,7 @@ test("a call waits for money another call has set aside, instead of failing", as
 });
 
 test("a waiting call can be cancelled", async () => {
-  const { answer } = provider({ wants: () => 100, wait: 60 });
+  const { answer } = provider({ wants: () => 100, wait: 60, steady: true });
   const { page, ledger } = setup(1, { answer });
   const first = ask(page).then(read);
   const stop = new AbortController();
@@ -250,6 +250,43 @@ test("the next step of the same agent is held at its real size, not four times t
   const actual = real(body);
   assert.ok(size.most >= actual, "still a ceiling");
   assert.ok(size.most < actual * 1.1, `${size.most} against ${actual}`);
+});
+
+test("a page the agent reads again and again is held at the size the provider counted", async () => {
+  const { answer } = provider({ wants: () => 60 });
+  const { page, gate } = setup(100, { answer });
+  const page1 = "09:00 Kestrel, round the lighthouse, 45 minutes, 4 places left\n".repeat(80);
+  const messages = [{ role: "system", content: "Compare every sailing. ".repeat(60) }, { role: "user", content: "a boat for two" }];
+  let previous = 0;
+  for (let step = 0; step < 5; step++) {
+    const body = { model: "m", messages: [...messages] };
+    const size = gate.sizeUp(CHAT, body);
+    assert.ok(size.most >= real(body), `step ${step}: still a ceiling`);
+    if (step > 1) assert.ok(size.most - previous < 2 * (real(body) - previous), `step ${step}: ${size.most - previous} held for ${real(body) - previous} new tokens`);
+    previous = real(body);
+    await read(await ask(page, "", { messages: [...messages] }));
+    messages.push({ role: "assistant", content: `note ${step} ${"word ".repeat(55)}`, tool_calls: [{ id: `call_${step}`, type: "function", function: { name: "timetable", arguments: "{}" } }] }, { role: "tool", tool_call_id: `call_${step}`, name: "timetable", content: page1 });
+  }
+});
+
+test("the limit holds even if every single byte were a token", async () => {
+  // The worst tokenizer there can be, and an agent that sends long, changing texts.
+  const worst = (body) => body.messages.reduce((sum, message) => sum + byteLength(messageText(message)) + PER_MESSAGE, 0);
+  for (let round = 0; round < 40; round++) {
+    const cents = [0.5, 1, 2, 5, 9][round % 5];
+    const { answer } = provider({ wants: () => 20 + Math.floor(Math.random() * 900), count: worst });
+    const { page, ledger } = setup(cents, { answer, who: () => as(round % 2 ? "front" : "a") });
+    const messages = [{ role: "system", content: "s".repeat(Math.floor(Math.random() * 3000)) }, { role: "user", content: "go" }];
+    for (let step = 0; step < 14; step++) {
+      let reply;
+      try { reply = await read(await ask(page, "", { messages: [...messages] })); } catch (error) { assert.ok(error instanceof LimitReached, String(error)); break; }
+      const said = [...reply.matchAll(/"content":"([^"]*)"/g)].map((match) => match[1]).join("");
+      // The same tokenizer reads the reply back, so a reply of n tokens is n bytes long.
+      messages.push({ role: "assistant", content: said.slice(0, reply.match(/"completion_tokens":(\d+)/)[1]) }, { role: "user", content: Math.random() < 0.4 ? "again" : "é漢x".repeat(Math.floor(Math.random() * 400)) });
+    }
+    assert.ok(ledger.current.spent <= cents * CENT, `round ${round}: ${ledger.current.spent / CENT}¢ of ${cents}¢`);
+    assert.equal(ledger.current.overrun, 0);
+  }
 });
 
 test("a provider that refuses the added options is asked again its own way", async () => {

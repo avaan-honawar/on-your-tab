@@ -5,7 +5,7 @@
 // visitor's key travels in the request's headers. This file never looks inside them: it
 // hands the same headers object on, unopened.
 
-import { estimateRequest, estimateTokens, mostTokensInMessage, mostTokensInTools } from "../../lib/tokens.js";
+import { PER_MESSAGE, byteLength, estimateRequest, estimateTokens, mostTokensInMessage, mostTokensInTools } from "../../lib/tokens.js";
 import { readUsage } from "../../lib/prices.js";
 import { fingerprint } from "./who.js";
 
@@ -16,13 +16,15 @@ const CHAT = /\/chat\/completions\/?$/;
 const SLACK = 1.15;
 
 export class Gate {
-  constructor({ ledger, roster, priceOf }) {
+  constructor({ ledger, roster, priceOf, only = null }) {
     this.ledger = ledger;
     this.roster = roster;
     this.priceOf = priceOf; // async (model, endpoint) => price or null
+    this.only = only; // address prefixes this gate looks at, or null for every address
     this.standIns = new Map(); // address prefix -> function that answers instead of the network
     this.habits = new Map(); // host -> what its API accepts
-    this.memory = new Map(); // fingerprint of a conversation -> real size of its prompt
+    this.memory = new Map(); // fingerprint of a conversation -> what the provider counted
+    this.texts = new Map(); // fingerprint of one message -> the most it can be, from those counts
     this.next = null;
   }
 
@@ -48,10 +50,14 @@ export class Gate {
     return null;
   }
 
+  looksAt(address) {
+    return !this.only || this.only.some((prefix) => address.startsWith(prefix));
+  }
+
   pass(input, init) {
     const address = addressOf(input);
     const method = String(init?.method || (typeof input === "object" && input?.method) || "GET").toUpperCase();
-    if (method !== "POST" || !CHAT.test(pathOf(address))) return this.next(input, init);
+    if (method !== "POST" || !CHAT.test(pathOf(address)) || !this.looksAt(address)) return this.next(input, init);
     return this.meter(address, input, init);
   }
 
@@ -68,7 +74,7 @@ export class Gate {
     }
     const signal = init.signal || (typeof input === "object" ? input?.signal : undefined);
     const { ledger } = this;
-    const question = ledger.question(asker.question);
+    const question = ledger.question(asker.question, { simulated: Boolean(this.standInFor(address)) });
     const price = await this.priceOf(body.model, address);
     if (!price) {
       if (question.limit !== Infinity) {
@@ -97,38 +103,51 @@ export class Gate {
   // --- how big is this request? --------------------------------------------------------
 
   /**
-   * The most tokens the prompt can be, and about how many it is. When an agent takes its
-   * next step, it sends the same messages again with a few more at the end. The provider
-   * has already counted the first part, so only the new part is held at the ceiling.
+   * The most tokens the prompt can be, and about how many it is.
+   *
+   * No tokenizer makes more tokens than a text has bytes, so bytes are a ceiling that
+   * holds for any text. It is also a high one: ordinary English has about four bytes to a
+   * token. So wherever the provider has already counted something, its count is used:
+   *  - An agent's next step sends the same messages again with a few more at the end. The
+   *    provider counted those messages last time.
+   *  - The first new message is usually the model's own last reply, counted as output.
+   *  - A text that comes back unchanged, such as a page read twice, was counted before.
+   * Only text that is really new is held at one token a byte.
    */
   sizeUp(address, body) {
     const messages = Array.isArray(body.messages) ? body.messages : [];
-    const start = fingerprint(`${address}\n${body.model}\n${JSON.stringify(body.tools || [])}`);
-    let known = null;
-    let print = start;
-    const prints = [];
+    let print = fingerprint(`${address}\n${body.model}\n${JSON.stringify(body.tools || [])}`);
+    let known = { after: 0, input: mostTokensInTools(body.tools), about: estimateRequest({ tools: body.tools }).middle, output: 0 };
     messages.forEach((message, i) => {
       print = fingerprint(`${print}\n${JSON.stringify(message)}`);
-      prints.push(print);
       const seen = this.memory.get(print);
-      if (seen) known = { after: i + 1, tokens: seen };
+      if (seen) known = { after: i + 1, input: seen.input, about: seen.input, output: seen.output };
     });
-    const about = estimateRequest(body).middle;
-    if (!known) {
-      const most = messages.reduce((sum, message) => sum + mostTokensInMessage(message), 0) + mostTokensInTools(body.tools);
-      return { most, about, print };
-    }
+    let most = known.input;
+    let { about } = known;
     const fresh = messages.slice(known.after);
-    return {
-      most: known.tokens + fresh.reduce((sum, message) => sum + mostTokensInMessage(message), 0),
-      about: known.tokens + fresh.reduce((sum, message) => sum + estimateRequest({ messages: [message] }).middle, 0),
-      print,
-    };
+    fresh.forEach((message, i) => {
+      const labels = labelBytes(message);
+      const bounds = [mostTokensInMessage(message)];
+      const before = this.texts.get(textPrint(message));
+      if (before) bounds.push(before + labels);
+      const ownReply = i === 0 && message?.role === "assistant" && known.output;
+      if (ownReply) bounds.push(Math.ceil(known.output * 1.1) + labels);
+      most += Math.min(...bounds);
+      about += ownReply ? known.output : estimateRequest({ messages: [message] }).middle;
+    });
+    return { most, about, print, fresh, counted: known.after ? known.input : 0 };
   }
 
-  remember(print, tokens) {
-    this.memory.set(print, tokens);
-    if (this.memory.size > 400) this.memory.delete(this.memory.keys().next().value);
+  /** Keep the provider's counts: numbers and fingerprints, never the text itself. */
+  remember(size, usage) {
+    keep(this.memory, size.print, { input: usage.input, output: usage.output });
+    // Everything new in this prompt together was this big, so each part was at most that.
+    const grew = usage.input - size.counted;
+    for (const message of size.fresh) {
+      const print = textPrint(message);
+      if (grew > 0 && grew < (this.texts.get(print) ?? Infinity)) keep(this.texts, print, grew);
+    }
   }
 
   // --- sending -------------------------------------------------------------------------
@@ -234,7 +253,7 @@ export class Gate {
    * can still read as far as it got.
    */
   close(hold, size, body, usage, output, reason, { forced = false, broken = false } = {}) {
-    if (usage) this.remember(size.print, usage.input);
+    if (usage) this.remember(size, usage);
     const cut = forced || (hold.byMoney && reason === "length" && !broken);
     const stopped = this.ledger.settle(hold, usage || this.guess(body, output), { source: usage ? "provider" : "estimate", cut });
     const readable = hold.asker.front && !forced && !/"arguments"|\u0000call/.test(output);
@@ -286,6 +305,17 @@ class Tally {
     this.tokens += estimateTokens(added.replaceAll("\u0000call", "")).middle;
   }
 }
+
+function keep(map, key, value) {
+  map.delete(key);
+  map.set(key, value);
+  if (map.size > 400) map.delete(map.keys().next().value);
+}
+
+const textPrint = (message) => fingerprint(`${message?.role}\n${typeof message?.content === "string" ? message.content : JSON.stringify(message?.content ?? "")}\n${JSON.stringify((message?.tool_calls || []).map((call) => call?.function))}`);
+
+/** Room for what surrounds a message: its role, and the ids that tie a tool's answer to its call. */
+const labelBytes = (message) => PER_MESSAGE + byteLength(`${message?.tool_call_id || ""}${message?.name || ""}${(message?.tool_calls || []).map((call) => call?.id || "").join("")}`) + 8 * (message?.tool_calls?.length || 0);
 
 const FREE = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, perCall: 0, maxOutput: null, thinks: false };
 const positive = (value) => (Number.isSafeInteger(value) && value > 0 ? value : null);

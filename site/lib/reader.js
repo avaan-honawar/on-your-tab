@@ -165,7 +165,7 @@ const isWeb = (href) => /^https?:\/\//i.test(href);
  */
 export async function readSite(address, options = {}) {
   let firstProblem = null;
-  for (const place of placesToLook(address)) {
+  for (const place of options.places || placesToLook(address)) {
     const files = {};
     let manifest = null;
     const manifestUrl = `${place.base}agent-manifest.json`;
