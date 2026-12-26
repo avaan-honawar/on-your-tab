@@ -1,0 +1,14 @@
+{
+  "name": "on-your-tab",
+  "version": "1.0.0",
+  "description": "A price before you ask, a live meter while agents work, and a hard stop at your limit.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}
