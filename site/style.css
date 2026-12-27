@@ -173,6 +173,41 @@ body:not(.metered) on-your-tab { visibility: hidden; }
 .assistant-main { min-width: 0; padding: 18px; border-radius: 28px; background: var(--card); box-shadow: 0 24px 70px -30px rgb(20 24 31 / .22); }
 #assistant-status { padding: 4px 6px 14px; font-size: 14px; color: var(--soft); }
 
+/* The official chat, in this page's clothes. Only its looks are changed. */
+#agent-app { --ns-primary: var(--ink); --ns-bg: transparent; --ns-fg: var(--ink); --ns-border: var(--line); --ns-muted: var(--soft); --ns-panelbg: var(--card); --ns-msgbg: var(--paper); --ns-user-bg: var(--ink); --ns-radius: 18px; --ns-font: inherit; font-size: 15px; }
+#agent-app .ns-chat { height: 460px; border: 0; border-radius: 20px; }
+#agent-app .ns-msgs { padding: 6px 4px 14px; gap: 12px; }
+#agent-app .ns-msg { padding: 11px 16px; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+#agent-app .ns-inputbar { padding: 6px; border: 0; border-radius: 26px; background: var(--paper); flex-wrap: nowrap; }
+#agent-app .ns-inputbar input { padding: 0 14px; height: 42px; border: 0; border-radius: 21px; background: none; font-size: 16px; box-shadow: none; }
+#agent-app .ns-inputbar button { min-height: 42px; padding: 0 20px; border-radius: 21px; font-weight: 560; }
+#agent-app .ns-consent { max-width: 100%; border: 0; border-radius: 20px; background: #fff4ef; }
+#agent-app .ns-consent-title { font-size: 16px; }
+#agent-app .ns-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#agent-app .ns-consent-actions button { min-height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: var(--ink); color: #fff; font-weight: 560; }
+#agent-app .ns-consent-actions button.ghost, #agent-app .ns-consent-actions button[data-d="always"] { background: #fff; color: var(--ink); }
+#agent-app .ns-settings, #agent-app .ns-hint, #agent-app .ns-settings-body label { font-size: 14px; }
+#agent-app .ns-settings { margin-top: 12px; }
+#agent-app .ns-settings summary { padding: 12px 6px; color: var(--ink); font-weight: 560; }
+#agent-app .ns-settings-body input, #agent-app .ns-settings-body select { height: 44px; padding: 0 14px; border-radius: 13px; font-size: 16px; }
+#agent-app .ns-settings-body button { min-height: 42px; padding: 0 18px; border-radius: 21px; font-weight: 560; }
+#agent-app .ns-key-help { border: 0; border-radius: 16px; background: var(--paper); padding: 16px; }
+#agent-app .ns-key-providers a { border-color: var(--line); border-radius: 12px; }
+#agent-app[data-simulation="true"] .ns-settings { display: none; }
+#assistant-status strong { color: var(--alert); font-weight: 600; }
+
+.review { width: min(440px, calc(100vw - 40px)); padding: 26px; border: 0; border-radius: 28px; color: var(--ink); background: var(--card); box-shadow: 0 40px 120px rgb(20 24 31 / .35); }
+.review::backdrop { background: rgb(14 16 19 / .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.review h2 { font-size: 28px; outline: none; }
+.review p { margin-top: 10px; color: var(--soft); }
+.review dl { margin: 18px 0; }
+.review dl div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.review dt { color: var(--soft); }
+.review dd { font-weight: 600; }
+.review details { font-size: 14px; color: var(--soft); }
+.review pre { overflow: auto; padding: 12px; border-radius: 12px; background: var(--paper); font-size: 13px; }
+.review-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
 /* --- the price list --- */
 .prices { background: var(--card); }
 .prices-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 300px); gap: 12px; max-width: 760px; margin: 44px auto 0; }

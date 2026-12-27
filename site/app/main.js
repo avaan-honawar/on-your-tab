@@ -23,3 +23,5 @@ place();
 const receipt = part("receipt", async () => (await import("./receipt.js")).startReceipt({ recorded: await recorded }));
 part("simulation", async () => (await import("./hero.js")).startHero({ recorded: await recorded, onRun: async (run) => (await receipt)?.(run) }));
 part("price check", async () => (await import("./check.js")).startCheck());
+part("price list", async () => (await import("./list.js")).startList());
+part("assistant", async () => (await import("./assistant.js")).startAssistant());
