@@ -57,8 +57,15 @@ export async function startAssistant() {
   function describe() {
     const on = simulating();
     frame.dataset.simulation = String(on);
+    // The runtime's own first message explains how to get a key. The settings under the
+    // chat say the same, so the first message can say what the assistant is for.
     const first = document.querySelector("#ns-msgs .ns-msg.bot");
-    if (first && (on || !lacksKey())) first.textContent = GREETING;
+    if (first) first.textContent = GREETING;
+    const badge = frame.querySelector(".ns-llmbadge");
+    if (badge && (on || badge.dataset.simulated)) {
+      if (on) { badge.dataset.simulated ||= `${badge.className}|${badge.textContent}`; badge.className = "ns-llmbadge mock"; badge.textContent = "⚠ Simulation, no AI model"; }
+      else { [badge.className, badge.textContent] = badge.dataset.simulated.split("|"); delete badge.dataset.simulated; }
+    }
     status.replaceChildren(...(on
       ? [el("strong", "Simulation."), " The agents, their tools and the questions to you are real. A stand-in replaces the AI model, so nothing is spent."]
       : [lacksKey() ? "Add your own AI key below, or try a sample to see a simulation." : "Connected. Questions are paid for with your own key, up to your limit."]));
