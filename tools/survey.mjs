@@ -49,9 +49,6 @@ async function main() {
 
   const text = await (await politely(LIST_URL)).text();
   const table = readPriceList(JSON.parse(text));
-  const models = Object.fromEntries(Object.entries(table).filter(([id]) => !/:(batch|flex)$/.test(id)));
-  writeFileSync(new URL("models.json", OUT), `${JSON.stringify({ about: "Model prices in picodollars (1e-12 US dollars) per token, from OpenRouter's public list.", source: LIST_URL, date: today, sha256: createHash("sha256").update(text).digest("hex"), models })}\n`);
-  console.log(`${Object.keys(models).length} model prices saved`);
 
   const readOne = async (row) => {
     const entry = { name: row.name, page: row.page, agent: row.agent, read: today };

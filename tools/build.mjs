@@ -28,7 +28,7 @@ const COMMON = [
 export function snapshot() {
   const { date, models } = JSON.parse(read("prices/models.json"));
   const kept = Object.fromEntries(COMMON.filter((id) => models[id]).map((id) => [id, models[id]]));
-  return `// Made by tools/build.mjs from site/prices/models.json. Picodollars per token.\nexport const SNAPSHOT = ${JSON.stringify({ date, models: kept }, null, 1)};\n`;
+  return `// Made by tools/build.mjs from site/prices/models.json, which comes from models.dev\n// (MIT licence). Picodollars per token.\nexport const SNAPSHOT = ${JSON.stringify({ date, models: kept }, null, 1)};\n`;
 }
 
 /**
@@ -67,7 +67,7 @@ export function bundle(entry, { load = read, banner = "" } = {}) {
 export function meterFile(load = read) {
   return bundle("meter/src/main.js", {
     load,
-    banner: "/*! On Your Tab: a money meter for agentic websites. MIT licence, (c) 2026 Avaan Honawar.\n * Made from site/meter/src by tools/build.mjs. Change those files, not this one. */\n",
+    banner: "/*! On Your Tab: a money meter for agentic websites. MIT licence, (c) 2026 Avaan Honawar.\n * Made from site/meter/src by tools/build.mjs. Change those files, not this one.\n * Its saved prices are from models.dev, MIT licence, (c) 2025 models.dev. */\n",
   });
 }
 
@@ -92,7 +92,7 @@ export async function outputs(address = JSON.parse(readFileSync(resolve(ROOT, "s
   const files = new Map([["meter/src/snapshot.js", snapshot()]]);
   files.set("meter/on-your-tab.js", meterFile((path) => files.get(path) ?? read(path)));
   files.set("prices/index.json", priceIndex());
-  files.set("demo/run.json", `${JSON.stringify(await record(JSON.parse(read("prices/models.json")).models))}\n`);
+  files.set("demo/run.json", `${JSON.stringify(await record())}\n`);
   files.set("index.html", withAddress(read("index.html"), address));
   return files;
 }

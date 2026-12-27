@@ -1,5 +1,6 @@
 /*! On Your Tab: a money meter for agentic websites. MIT licence, (c) 2026 Avaan Honawar.
- * Made from site/meter/src by tools/build.mjs. Change those files, not this one. */
+ * Made from site/meter/src by tools/build.mjs. Change those files, not this one.
+ * Its saved prices are from models.dev, MIT licence, (c) 2025 models.dev. */
 (() => {
 "use strict";
 // ----- lib/money.js -----
@@ -1562,7 +1563,7 @@ function mountPanel({ ledger, book, corner = "left", look = "auto", host = docum
     if (!found) return "Prices: OpenRouter's public list";
     if (found.how === "own") return "This model runs on your computer. It costs no money.";
     if (found.how === "typed") return "Prices: the ones you typed in";
-    return `Prices: OpenRouter's public list, ${found.date}${found.live ? "" : " copy"}`;
+    return found.live ? `Prices: OpenRouter's public list, ${found.date}` : `Prices: a saved copy, ${found.date}`;
   }
 
   ledger.on(({ kind, question, model }) => {
@@ -1590,9 +1591,10 @@ return { paint, mountPanel };
 
 // ----- meter/src/snapshot.js -----
 const snapshot = (() => {
-// Made by tools/build.mjs from site/prices/models.json. Picodollars per token.
+// Made by tools/build.mjs from site/prices/models.json, which comes from models.dev
+// (MIT licence). Picodollars per token.
 const SNAPSHOT = {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "models": {
   "qwen/qwen3.8-flash": {
    "input": 150000,
@@ -1610,7 +1612,7 @@ const SNAPSHOT = {
    "cacheWrite": 125000,
    "perCall": 0,
    "maxOutput": 128000,
-   "thinks": false,
+   "thinks": true,
    "tiers": [
     {
      "above": 100000,
@@ -1628,7 +1630,7 @@ const SNAPSHOT = {
    "cacheWrite": 3750000,
    "perCall": 0,
    "maxOutput": 128000,
-   "thinks": false
+   "thinks": true
   },
   "anthropic/claude-sonnet-5.6": {
    "input": 2000000,
@@ -1699,7 +1701,7 @@ const SNAPSHOT = {
    "cacheRead": 30000,
    "cacheWrite": 100000,
    "perCall": 0,
-   "maxOutput": 942818,
+   "maxOutput": 32768,
    "thinks": false
   },
   "openai/gpt-oss-120b": {
@@ -1708,7 +1710,7 @@ const SNAPSHOT = {
    "cacheRead": 90000,
    "cacheWrite": 90000,
    "perCall": 0,
-   "maxOutput": 117964,
+   "maxOutput": 131072,
    "thinks": true
   },
   "openai/gpt-oss-20b": {
@@ -1717,7 +1719,7 @@ const SNAPSHOT = {
    "cacheRead": 30000,
    "cacheWrite": 30000,
    "perCall": 0,
-   "maxOutput": 117964,
+   "maxOutput": 131072,
    "thinks": true
   },
   "openai/gpt-6-luna": {
@@ -1739,10 +1741,10 @@ const SNAPSHOT = {
    ]
   },
   "google/gemini-3.8-flash": {
-   "input": 825000,
-   "output": 4125000,
-   "cacheRead": 82500,
-   "cacheWrite": 825000,
+   "input": 750000,
+   "output": 3750000,
+   "cacheRead": 75000,
+   "cacheWrite": 750000,
    "perCall": 0,
    "maxOutput": 65536,
    "thinks": true
@@ -1754,7 +1756,7 @@ const SNAPSHOT = {
    "cacheWrite": 0,
    "perCall": 0,
    "maxOutput": 32768,
-   "thinks": false
+   "thinks": true
   },
   "deepseek/deepseek-v4-flash": {
    "input": 90000,
@@ -1763,7 +1765,7 @@ const SNAPSHOT = {
    "cacheWrite": 90000,
    "perCall": 0,
    "maxOutput": 393216,
-   "thinks": false
+   "thinks": true
   },
   "deepseek/deepseek-chat": {
    "input": 257400,
@@ -1781,7 +1783,7 @@ const SNAPSHOT = {
    "cacheWrite": 0,
    "perCall": 0,
    "maxOutput": 131072,
-   "thinks": false
+   "thinks": true
   }
  }
 };

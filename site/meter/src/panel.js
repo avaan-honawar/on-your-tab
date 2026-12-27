@@ -256,7 +256,7 @@ export function mountPanel({ ledger, book, corner = "left", look = "auto", host 
     if (!found) return "Prices: OpenRouter's public list";
     if (found.how === "own") return "This model runs on your computer. It costs no money.";
     if (found.how === "typed") return "Prices: the ones you typed in";
-    return `Prices: OpenRouter's public list, ${found.date}${found.live ? "" : " copy"}`;
+    return found.live ? `Prices: OpenRouter's public list, ${found.date}` : `Prices: a saved copy, ${found.date}`;
   }
 
   ledger.on(({ kind, question, model }) => {

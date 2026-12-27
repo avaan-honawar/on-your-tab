@@ -37,7 +37,7 @@ test("a price comes with a range, its working and where the model price is from"
   assert.equal(answer.site, "Tours");
   assert.match(answer.typical, /^0\.\d+¢$/);
   assert.match(answer.typical_range, /^0\.\d+¢ to 0\.\d+¢$/);
-  assert.match(answer.model_price_from, /OpenRouter's public list, \d{4}-\d\d-\d\d \(saved copy\)/);
+  assert.match(answer.model_price_from, /^a saved copy of public prices, \d{4}-\d\d-\d\d/);
   assert.match(answer.note, /not a measurement/);
 });
 

@@ -187,7 +187,7 @@ export function workingMost({ most }) {
 
 export function priceSource({ how, date, live }) {
   if (how === "typed") return "the price you typed in";
-  return `OpenRouter's public list, ${date}${live ? "" : " (saved copy)"}${how === "matched" ? ". Your provider may charge something else" : ""}`;
+  return `${live ? "OpenRouter's public list" : "a saved copy of public prices"}, ${date}${how === "matched" ? ". Your provider may charge something else" : ""}`;
 }
 
 /** A receipt as agents see it: short, in words, without anything that was said. */

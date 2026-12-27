@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readPriceList, findPrice, costOf, mostForInput, mostPerOutputToken, readUsage, isOwnComputer } from "../site/lib/prices.js";
+import { fromModelsDev } from "../tools/prices.mjs";
 
 const LIST = readPriceList({ data: [
   { id: "qwen/qwen3.8-flash", pricing: { prompt: "0.00000015", completion: "0.00000047", input_cache_read: "0.000000016" }, top_provider: { max_completion_tokens: 131072 }, reasoning: { default_enabled: true } },
@@ -22,6 +23,19 @@ test("the public list becomes a table, and unusable prices are left out", () => 
   assert.equal(LIST["qwen/qwen3.8-flash"].thinks, true);
   assert.deepEqual(readPriceList(null), {});
   assert.deepEqual(readPriceList({ data: "no" }), {});
+});
+
+test("the saved copy is made from the open database in the same shape", () => {
+  const table = fromModelsDev({ openrouter: { models: {
+    "qwen/qwen3.8-flash": { reasoning: true, limit: { output: 131072 }, cost: { input: 0.15, output: 0.47, cache_read: 0.016 } },
+    "openai/gpt-long": { limit: {}, cost: { input: 1, output: 4, tiers: [{ input: 2, output: 6, tier: { type: "context", size: 200000 } }] } },
+    "maker/no-price": { limit: { output: 5 } },
+    "maker/broken": { cost: { input: "cheap", output: 1 } },
+  } } });
+  assert.deepEqual(Object.keys(table), ["qwen/qwen3.8-flash", "openai/gpt-long"]);
+  assert.deepEqual(table["qwen/qwen3.8-flash"], LIST["qwen/qwen3.8-flash"]);
+  assert.deepEqual(table["openai/gpt-long"], LIST["openai/gpt-long"]);
+  assert.deepEqual(fromModelsDev(null), {});
 });
 
 test("every default model of the official runtime can be matched", () => {

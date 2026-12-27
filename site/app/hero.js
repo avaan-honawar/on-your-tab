@@ -6,8 +6,7 @@ import { Engine } from "../runtime/engine.js";
 import { CENT, formatEstimate, formatLimit, formatMoney } from "../lib/money.js";
 import { createMeter, niceName } from "../meter/src/meter.js";
 import { PriceBook } from "../meter/src/pricebook.js";
-import { SNAPSHOT } from "../meter/src/snapshot.js";
-import { HOME, QUESTION, standIns } from "../demo/world.js";
+import { HOME, PRICES, QUESTION, standIns } from "../demo/world.js";
 import { coloursOf, day } from "./colours.js";
 import { calm, makeStage, pointerOver, runner, towards } from "./stage.js";
 
@@ -170,7 +169,7 @@ export function startHero({ recorded, onRun }) {
     button.textContent = "Asking…";
     say("", "Each plate is one call to the AI model. Its thickness is what it cost.");
     showLimit();
-    meter = createMeter({ page: window, limit, book: new PriceBook({ copy: SNAPSHOT }), standIns: standIns({ pace, wait: calm() ? 0 : 150 }) });
+    meter = createMeter({ page: window, limit, book: new PriceBook({ copy: { date: "2026-12-26", models: PRICES } }), standIns: standIns({ pace, wait: calm() ? 0 : 150 }) });
     const mine = meter;
     let partnerCalls = 0;
 
