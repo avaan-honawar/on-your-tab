@@ -12,6 +12,7 @@ import { priceQuestion, unpackShape } from "../lib/pricecheck.js";
 import { STAND_IN, standInProvider } from "../demo/stand-in.js";
 import { BASE, page } from "./page.js";
 import { calm } from "./stage.js";
+import { startTower } from "./tower.js";
 
 const GREETING = "Ask me what a question to an agentic site would cost. I can also compare sites and models, change your limit and explain your last receipt.";
 
@@ -134,6 +135,7 @@ export async function startAssistant() {
   };
 
   describe();
+  if (window.onYourTab) startTower(window.onYourTab);
   return engine;
 }
 
