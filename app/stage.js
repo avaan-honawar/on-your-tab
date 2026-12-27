@@ -336,7 +336,13 @@ export class Stage {
       gl.uniform1f(names.mirror, mirror);
       gl.uniform1f(names.night, night);
       gl.bindVertexArray(this.solid);
+      // The reflection is see-through, so each plate may show only its near side: a far
+      // side behind it would blend in twice. Mirroring also turns the triangles over.
+      gl.enable(gl.CULL_FACE);
+      gl.frontFace(gl.CW);
       gl.drawElementsInstanced(gl.TRIANGLES, this.faces, gl.UNSIGNED_SHORT, 0, solid);
+      gl.frontFace(gl.CCW);
+      gl.disable(gl.CULL_FACE);
       gl.clear(gl.DEPTH_BUFFER_BIT);
     }
     if (shadows.length) {

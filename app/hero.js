@@ -43,6 +43,8 @@ export function startHero({ recorded, onRun }) {
   let ending = null; // { halted } of the run in progress
   let running = null;
   let phase = "idle";
+  let tall = 150; // height of the amount and the words under it
+  const note = root.querySelector(".sim-note");
 
   $("demo-question").textContent = QUESTION;
   $("demo-expected").textContent = `Price check: about ${formatEstimate((recorded.expected.own + recorded.expected.partner) * CENT)}`;
@@ -116,7 +118,7 @@ export function startHero({ recorded, onRun }) {
     const lineY = stage.project([0, top, 0])[1];
     const glassY = stage.project([0, glass.at + 0.03, 0])[1];
     const x = Math.round(stage.project([right(size * 1.32, size * 0.27), glass.at, 0])[0] + (narrow ? 6 : 14));
-    const low = stage.height - (narrow ? 200 : 268);
+    const low = stage.height - (narrow ? tall + note.offsetHeight + 14 : 268);
     const high = limit === null ? 12 : glassY + 12;
     total.style.transform = `translate(${x}px, ${Math.min(Math.max(lineY, high), low).toFixed(1)}px)`;
     tag.style.transform = `translate(${x}px, ${(glassY - (narrow ? 30 : 34)).toFixed(1)}px)`;
@@ -145,6 +147,7 @@ export function startHero({ recorded, onRun }) {
 
   function say(strong, words) {
     state.replaceChildren(...(strong ? [Object.assign(document.createElement("strong"), { textContent: strong })] : []), words);
+    tall = total.offsetHeight;
   }
 
   function showLimit() {
