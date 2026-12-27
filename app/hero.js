@@ -9,6 +9,7 @@ import { PriceBook } from "../meter/src/pricebook.js";
 import { HOME, PRICES, QUESTION, standIns } from "../demo/world.js";
 import { coloursOf, day } from "./colours.js";
 import { calm, makeStage, pointerOver, runner, towards } from "./stage.js";
+const whole = (n) => Math.round(n * devicePixelRatio) / devicePixelRatio;
 
 const UNIT = 0.62; // height of one cent
 const GAP = 0.014;
@@ -119,7 +120,7 @@ export function startHero({ recorded, onRun }) {
     const x = Math.round(stage.project([right(size * 1.32, size * 0.27), glass.at, 0])[0] + (narrow ? 6 : 14));
     const low = stage.height - (narrow ? tall + note.offsetHeight + 14 : 268);
     const high = limit === null ? 12 : glassY + 12;
-    total.style.transform = `translate(${x}px, ${Math.min(Math.max(lineY, high), low).toFixed(1)}px)`;
+    total.style.transform = `translate(${whole(x)}px, ${whole(Math.min(Math.max(lineY, high), low))}px)`; // whole screen pixels, or the line above the number blurs
     tag.style.transform = `translate(${x}px, ${(glassY - (narrow ? 30 : 34)).toFixed(1)}px)`;
     ghostTag.style.transform = `translate(${x}px, ${(glassY - (narrow ? 112 : 118)).toFixed(1)}px)`;
 

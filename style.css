@@ -274,8 +274,8 @@ body:not(.metered) on-your-tab { visibility: hidden; }
   .lead { order: 2; margin: 12px var(--pad) 0; font-size: 16px; }
   .hero-stage { order: 3; flex: none; height: 500px; min-height: 0; }
   .demo { order: 4; margin: 24px var(--pad) 0; max-width: none; }
-  .hero-stage .total { width: 150px; }
-  .total b { font-size: 60px; }
+  .hero-stage .total { width: min(150px, 38vw); }
+  .total b { font-size: min(60px, 15vw); }
   .total span { font-size: 14px; max-width: 140px; }
   .ghost-tag { width: 130px; font-size: 13px; }
   .sim-note { left: var(--pad); right: var(--pad); bottom: 0; }
@@ -312,3 +312,5 @@ body:not(.metered) on-your-tab { visibility: hidden; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .meter-scroll { height: auto; }
 }
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) { .meter-pin { height: max(100svh, 900px); } }
+@media (max-height: 480px) { .layers small:nth-of-type(2) { display: none; } }
