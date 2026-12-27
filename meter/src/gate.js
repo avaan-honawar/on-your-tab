@@ -6,7 +6,7 @@
 // hands the same headers object on, unopened.
 
 import { PER_MESSAGE, byteLength, estimateRequest, estimateTokens, mostTokensInMessage, mostTokensInTools } from "../../lib/tokens.js";
-import { readUsage } from "../../lib/prices.js";
+import { costOf, markedUp, readUsage } from "../../lib/prices.js";
 import { fingerprint } from "./who.js";
 
 const CHAT = /\/chat\/completions\/?$/;
@@ -14,6 +14,8 @@ const CHAT = /\/chat\/completions\/?$/;
 // matters for a provider that ignores the cap. The meter's count is an estimate, so a
 // provider that keeps to the cap must not be cut by mistake.
 const SLACK = 1.15;
+// Otari rounds what it charged to a millionth of a dollar. Half of that, in picodollars.
+const ROUNDING = 500_000;
 
 export class Gate {
   constructor({ ledger, roster, priceOf, only = null }) {
@@ -25,6 +27,7 @@ export class Gate {
     this.habits = new Map(); // host -> what its API accepts
     this.memory = new Map(); // fingerprint of a conversation -> what the provider counted
     this.texts = new Map(); // fingerprint of one message -> the most it can be, from those counts
+    this.markups = new Map(); // provider and model -> how many times the public price it charges
     this.next = null;
   }
 
@@ -84,8 +87,10 @@ export class Gate {
       ledger.tell("unpriced", { model: String(body.model || "") });
     }
     const size = this.sizeUp(address, body);
+    const seller = `${hostOf(address)}\n${body.model}`;
+    const list = price || FREE;
     const request = {
-      asker, model: String(body.model || ""), price: price || FREE, signal,
+      asker, model: String(body.model || ""), list, price: this.markups.has(seller) ? markedUp(list, this.markups.get(seller)) : list, seller, signal,
       inputMost: size.most, inputAbout: size.about, asked: positive(body.max_completion_tokens) || positive(body.max_tokens),
     };
     const hold = await ledger.hold(question, request);
@@ -156,11 +161,13 @@ export class Gate {
    * Send the request with two small additions: a cap on the reply, so the provider itself
    * stops when the money set aside runs out, and a request to report token counts.
    * If a provider refuses one of them, send it again the way that provider wants it.
+   * A refused request is not charged.
    */
   async send(address, input, init, body, hold) {
     const host = hostOf(address);
     const habit = this.habits.get(host) || { cap: /(^|\.)(openai|groq)\.com$/.test(host) ? "max_completion_tokens" : "max_tokens", count: true };
     this.habits.set(host, habit);
+    let plainer = false;
     for (let attempt = 0; ; attempt++) {
       const changed = { ...body };
       if (Number.isFinite(hold.reply)) {
@@ -171,8 +178,15 @@ export class Gate {
       const response = await this.forward(input, init, JSON.stringify(changed));
       if (response.status !== 400 && response.status !== 422) return response;
       const text = await response.text();
-      const again = attempt < 2 && this.adjust(habit, text, body);
-      if (!again) return new Response(text, { status: response.status, statusText: response.statusText, headers: response.headers });
+      if (attempt < 2 && this.adjust(habit, text, body)) continue;
+      // Not every provider says what it disliked, so ask once more without the count.
+      if (!plainer && body.stream && habit.count && !body.stream_options) {
+        plainer = true;
+        habit.count = false;
+        continue;
+      }
+      if (plainer) habit.count = true; // that was not it
+      return new Response(text, { status: response.status, statusText: response.statusText, headers: response.headers });
     }
   }
 
@@ -253,11 +267,22 @@ export class Gate {
    * can still read as far as it got.
    */
   close(hold, size, body, usage, output, reason, { forced = false, broken = false } = {}) {
-    if (usage) this.remember(size, usage);
+    if (usage) {
+      this.remember(size, usage);
+      this.learn(hold, usage);
+    }
     const cut = forced || (hold.byMoney && reason === "length" && !broken);
     const stopped = this.ledger.settle(hold, usage || this.guess(body, output), { source: usage ? "provider" : "estimate", cut });
     const readable = hold.asker.front && !forced && !/"arguments"|\u0000call/.test(output);
     return readable ? null : stopped;
+  }
+
+  /** A provider may charge more than the public list. Its next calls are held at its own rate. */
+  learn(hold, usage) {
+    const listed = costOf(hold.list, usage);
+    if (!usage.charged || !listed) return;
+    const times = Math.min(100, (usage.charged - ROUNDING) / listed);
+    if (times > (this.markups.get(hold.seller) || 1)) keep(this.markups, hold.seller, times);
   }
 
   /** When a provider reports no count, count here, on the high side. */
