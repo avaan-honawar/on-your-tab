@@ -11,6 +11,7 @@ import { page } from "./page.js";
 import { calm, makeStage, pointerOver, runner, towards } from "./stage.js";
 
 const COLUMNS = 34;
+const COLUMNS_PHONE = 18; // fewer and taller, so that the picture fills a narrow screen
 const PITCH = 0.3; // height of one site
 const FIRST = 10;
 const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -22,6 +23,8 @@ export async function startList() {
   const stage = makeStage(root.querySelector("canvas"));
   fillModels(model, COMMON_MODEL);
 
+  let sorted = []; // the sites with their prices, cheapest first
+  let columns = COLUMNS;
   let plates = []; // one a site: { site, x, y, ... }
   let step = 0.1; // cents between two marks on the axis
   let width = 0.8; // cents across the picture
@@ -41,31 +44,40 @@ export async function startList() {
     const list = await page.desk.pricedList(name);
     if (!list.ok) throw new Error(list.reason);
     sum = { date: list.date, listed: list.listed, model: shortModel(list.model.id) };
-    const sorted = [...list.sites].sort((a, b) => a.result.typical.middle - b.result.typical.middle);
+    sorted = [...list.sites].sort((a, b) => a.result.typical.middle - b.result.typical.middle);
+    document.getElementById("prices-count").textContent = String(sorted.length);
+    stage.resize();
+    arrange();
+    match();
+  }
+
+  /** Give every site its place. Runs again when the screen gets narrow or wide. */
+  function arrange() {
+    columns = columnsNow();
     const cents = sorted.map(({ result }) => result.typical.middle / CENT);
     const last = cents.at(-1);
     // A round distance between marks that gives four to nine of them.
     const power = 10 ** Math.floor(Math.log10(last / 4));
     step = [1, 2, 5, 10].map((round) => round * power).find((round) => last / round <= 9);
-    width = Math.ceil((last * 1.02) / step) * step;
-    const filled = new Array(COLUMNS).fill(0);
+    width = last * 1.03;
+    const filled = new Array(columns).fill(0);
     const old = new Map(plates.map((plate) => [plate.site.agent, plate]));
     plates = sorted.map((site, i) => {
-      const column = Math.min(COLUMNS - 1, Math.floor((cents[i] / width) * COLUMNS));
-      const goal = { x: column - (COLUMNS - 1) / 2, y: filled[column]++ * PITCH };
+      const column = Math.min(columns - 1, Math.floor((cents[i] / width) * columns));
+      const goal = { x: column - (columns - 1) / 2, y: filled[column]++ * PITCH };
       const before = old.get(site.agent);
       return Object.assign(before || { x: goal.x, y: goal.y + 9, wait: 0.15 + i * 0.0035, light: 1 }, { site, goal });
     });
     tallest = Math.max(...filled) * PITCH;
-    document.getElementById("prices-count").textContent = String(sorted.length);
     drawAxis();
-    match();
   }
+  const columnsNow = () => (stage.width && stage.width < 620 ? COLUMNS_PHONE : COLUMNS);
 
   // --- the picture --------------------------------------------------------------------
   function frame(seconds) {
     stage.resize();
     if (!stage.width || !plates.length) return false;
+    if (columnsNow() !== columns) { arrange(); match(); }
     started = true;
     clock += seconds;
     let moving = false;
@@ -87,9 +99,9 @@ export async function startList() {
     for (const key of ["x", "y"]) { const next = still ? 0 : towards(view[key], pointer[key], seconds, 4); if (next !== view[key]) moving = true; view[key] = next; }
     const lens = 0.3;
     const wide = stage.width / stage.height;
-    const need = Math.max((COLUMNS + 2.4) / wide, tallest * 1.12 + 2.6);
+    const need = Math.max((columns + 2.4) / wide, tallest * 1.1 + 2.6);
     stage.look({ turn: view.x * 0.1, tilt: 0.16 + view.y * 0.03, distance: need / 2 / Math.tan(lens / 2), at: [0, need / 2 - 1.75, 0], lens });
-    stage.draw({ slabs, shadows: shadows(), reach: COLUMNS, edge: 0.05, mirror: 0.06 });
+    stage.draw({ slabs, shadows: shadows(), reach: columns, edge: 0.05, mirror: 0.06 });
     placeWords();
     return moving;
   }
@@ -107,16 +119,16 @@ export async function startList() {
   };
 
   function drawAxis() {
-    axis.replaceChildren(...Array.from({ length: Math.round(width / step) + 1 }, (_, i) => {
+    axis.replaceChildren(...Array.from({ length: Math.floor(width / step) + 1 }, (_, i) => {
       const mark = document.createElement("span");
-      mark.textContent = i ? `${Number((i * step).toPrecision(2))}¢` : "0¢ a question";
+      mark.textContent = i ? `${Number((i * step).toPrecision(2))}¢` : stage.width < 620 ? "0¢" : "0¢ a question";
       return mark;
     }));
   }
 
   function placeWords() {
     [...axis.children].forEach((mark, i) => {
-      const x = ((i * step) / width) * COLUMNS - COLUMNS / 2;
+      const x = ((i * step) / width) * columns - columns / 2;
       const [left, top] = stage.project([x, 0, 1.6]);
       mark.style.transform = `translate(${left.toFixed(1)}px, ${(top + 10).toFixed(1)}px)${i ? " translateX(-50%)" : ""}`;
       mark.hidden = stage.width < 560 && i % 2 === 1;
@@ -156,7 +168,12 @@ export async function startList() {
   }
   root.addEventListener("pointermove", (event) => point(find(event)));
   root.addEventListener("pointerleave", () => point(null));
-  root.addEventListener("click", (event) => { const plate = find(event); if (plate) open(plate.site); });
+  root.addEventListener("click", (event) => {
+    const plate = find(event);
+    if (!plate) return;
+    if (event.pointerType === "touch" && plate !== hot) point(plate); // no hover: the first tap names it
+    else open(plate.site);
+  });
   const open = (site) => page.showPriceCheck?.({ address: site.agent, model: model.value }, { scroll: true });
 
   // --- search and table ---------------------------------------------------------------
