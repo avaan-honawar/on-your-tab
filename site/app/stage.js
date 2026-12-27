@@ -110,7 +110,8 @@ void main() {
   c += shine * (.014 + .50 * rim) * mix(1., .8, night) * shade;
   float a = tone.a;
   if (mirror > 0.) a *= mirror * exp(-world.y * 1.6);
-  colour = vec4(pow(c / (1. + max(max(c.r, c.g), c.b) * .16), vec3(1. / 2.2)) * a, a);
+  // Never brighter than white: with little opacity, a browser may let that overflow.
+  colour = vec4(min(pow(c / (1. + max(max(c.r, c.g), c.b) * .16), vec3(1. / 2.2)), 1.) * a, a);
 }`;
 
 const FLOOR_VERTEX = `#version 300 es

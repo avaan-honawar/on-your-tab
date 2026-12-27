@@ -43,20 +43,20 @@
     <h1 id="hero-title">Agents run in your tab. <span>They also run up your tab.</span></h1>
     <p class="lead">On agentic sites, every step an agent takes is paid for with your own AI key. On Your Tab shows the price before you ask, counts each call, and stops at your limit.</p>
 
-    <div class="demo" aria-label="Simulation">
+    <div class="demo" role="group" aria-label="Simulation">
       <div class="demo-ask">
         <p><span id="demo-question"></span><small id="demo-expected"></small></p>
         <button class="button" id="demo-run" type="button">Ask</button>
       </div>
       <ul class="spenders" id="demo-spenders" aria-label="Who is spending"></ul>
-      <fieldset class="limits" id="demo-limits">
-        <legend>Stop at</legend>
+      <div class="limits" id="demo-limits" role="radiogroup" aria-labelledby="demo-limits-name">
+        <p id="demo-limits-name">Stop at</p>
         <label><input type="radio" name="demo-limit" value="2"><span>2¢</span></label>
         <label><input type="radio" name="demo-limit" value="3"><span>3¢</span></label>
         <label><input type="radio" name="demo-limit" value="5" checked><span>5¢</span></label>
         <label><input type="radio" name="demo-limit" value="10"><span>10¢</span></label>
         <label><input type="radio" name="demo-limit" value="none"><span>No limit</span></label>
-      </fieldset>
+      </div>
     </div>
   </div>
 
@@ -68,6 +68,7 @@
     <p class="fine sim-note"><b>Simulation.</b> Two made-up sites and no AI model, so nothing is spent. The runtime and the meter are the real ones.</p>
   </div>
   <p class="heard" role="status" id="demo-heard"></p>
+  <noscript><p class="no-script">This page needs JavaScript. Its agents run in your browser.</p><style>.hero-stage .tag, .hero-stage .total, .hero .demo { display: none; } .no-script { grid-column: 1 / -1; font-weight: 600; }</style></noscript>
 </section>
 
 <section class="check" id="check" aria-labelledby="check-title">
@@ -131,6 +132,7 @@
   </div>
   <div class="assistant-frame">
     <div class="assistant-side">
+      <div class="tower" id="assistant-tower"><canvas aria-hidden="true"></canvas><p><b>0¢</b><span>Each call this chat makes to the AI model lands here as a plate.</span></p></div>
       <h3>Try one of these</h3>
       <div class="samples" id="assistant-samples"></div>
       <p class="fine">With your own key, your messages and what the agents look up go to the AI provider you choose below. You are asked first before your limit changes or another site is contacted.</p>

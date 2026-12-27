@@ -3,7 +3,7 @@
 // The page, the site's own agents and other sites' agents all call the same functions, so
 // they cannot give different answers. Nothing here touches the page or knows a key.
 
-import { formatEstimate, formatMoney } from "./money.js";
+import { formatEstimate, formatLimit, formatMoney } from "./money.js";
 import { findPrice } from "./prices.js";
 import { describeSite, priceQuestion, unpackShape } from "./pricecheck.js";
 import { ReadError, readSite } from "./reader.js";
@@ -195,7 +195,7 @@ export function receiptForAgents(receipt) {
   if (!receipt) return null;
   const money = (cents) => formatMoney(cents * 1e10);
   return {
-    total: money(receipt.spent_cents), limit: receipt.limit_cents === null ? "none" : money(receipt.limit_cents), calls: receipt.calls,
+    total: money(receipt.spent_cents), limit: receipt.limit_cents === null ? "none" : formatLimit(receipt.limit_cents * 1e10), calls: receipt.calls,
     who: receipt.lines.map((line) => ({ agent: line.agent, site: line.partner ? `${line.site} (another site)` : "this site", cost: money(line.cents), calls: line.calls, tokens_read: line.input, tokens_written: line.output, ...(line.stopped ? { stopped: "at the limit" } : {}) })),
     ...(receipt.stopped ? { stopped: `${receipt.stopped.who} was stopped at the limit` } : {}),
     ...(receipt.simulated ? { simulated: "A simulation: no AI model was called and no money was spent." } : {}),
