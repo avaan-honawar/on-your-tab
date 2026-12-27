@@ -291,7 +291,7 @@ body:not(.metered) on-your-tab { visibility: hidden; }
   .assistant-side { display: contents; }
   .assistant-main { order: 1; margin-top: 28px; padding: 12px; border-radius: 22px; }
   .tower { order: 2; margin: 34px 0 0; }
-  .tower canvas { width: 100%; margin-right: 0; }
+  .tower canvas { width: 100vw; margin-inline: calc(50% - 50vw); }
   #agent-app .ns-title { display: none; }
   #agent-app .ns-llmbadge { margin-left: 0; }
   #agent-app .ns-devtoggle { margin-left: auto; }
