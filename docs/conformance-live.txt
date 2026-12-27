@@ -1,8 +1,3 @@
-Official conformance checker (cognizant-ai-labs/agentic-web, commit 3655714), run on 27 December 2026.
-It read a copy of this site laid out the way GitHub Pages would serve it, in a sub-folder on this computer:
-    node conformance/check_site.mjs http://localhost:8094/on-your-tab/ --local-site --scripted-only
---scripted-only: the checker's script plays the model, so no real AI model was used and nothing was spent.
-
 Page check: try 1 of up to 3.
 Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
@@ -26,17 +21,17 @@ Page check:   the page asked "Allow Always allow Decline".
 Page check:   the check answered No to "Allow Always allow Decline" (pressed "Decline").
 Page check:   model request 11 from guide (5 tools); the check's script answered: its final text.
 Page check: turn C ended: the page showed the answer.
-Conformance check, published files: http://localhost:8094/on-your-tab/
-Read: http://localhost:8094/on-your-tab/agent-manifest.json (200)
-Read: http://localhost:8094/on-your-tab/links.json (200)
-Read: http://localhost:8094/on-your-tab/on_your_tab.network.json (200)
+Conformance check, published files: https://avaan-honawar.github.io/on-your-tab/
+Read: https://avaan-honawar.github.io/on-your-tab/agent-manifest.json (200)
+Read: https://avaan-honawar.github.io/on-your-tab/links.json (200)
+Read: https://avaan-honawar.github.io/on-your-tab/on_your_tab.network.json (200)
 
 PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
-          Found http://localhost:8094/on-your-tab/agent-manifest.json.
-WARN    S2 site.https: The site uses HTTPS (§3.2, §3.3)
-          Uses http on this computer, which is fine for testing. The published site must use https.
+          Found https://avaan-honawar.github.io/on-your-tab/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
 PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
-          http://localhost:8094/on-your-tab/agent-manifest.json is a JSON object.
+          https://avaan-honawar.github.io/on-your-tab/agent-manifest.json is a JSON object.
 PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
           agent-manifest.json sends Access-Control-Allow-Origin "*".
 PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
@@ -47,9 +42,9 @@ PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3
 PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
           allowed_peers lists 2 partner origins.
 PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
-          http://localhost:8094/on-your-tab/links.json is public JSON.
+          https://avaan-honawar.github.io/on-your-tab/links.json is public JSON.
 PASS    N1 network.read: The network file is public (§3.3)
-          http://localhost:8094/on-your-tab/on_your_tab.network.json (200).
+          https://avaan-honawar.github.io/on-your-tab/on_your_tab.network.json (200).
 PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
           The network file sends Access-Control-Allow-Origin "*".
 PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
@@ -78,12 +73,11 @@ PASS    F1 files.secrets: No API key in the public files (§4)
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
-Page check: http://localhost:8094/on-your-tab/ (Chrome/159.0.8154.113, the reference layout)
+Page check: https://avaan-honawar.github.io/on-your-tab/ (Chrome/159.0.8154.113, the reference layout)
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
           The page made 11 model requests for api.otari.ai with the instructions of guide, limit_desk, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the reference runtime's layout.
           INFO: The check typed its key in the AI model settings, as a visitor would.
-          INFO: With --local-site, the site's own address on this computer stands for its published address.
 INFO    P2 page.model: A real model accepts the page's request (§3, §6)
           The check skipped the real model request (--scripted-only), so it didn't confirm that a real model accepts the page's requests.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)

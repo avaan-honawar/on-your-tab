@@ -12,6 +12,8 @@ a question will cost. On Your Tab does three things about that:
 
 ![A simulated question. A partner site's agent kept going and was cut off at 4.75 cents, under a 5 cent limit. Without the limit it would have reached 28.8 cents.](media/1-stopped-at-your-limit.jpg)
 
+**[Open the live page](https://avaan-honawar.github.io/on-your-tab/)**. It needs no key and no account to look around.
+
 Built for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/), on
 the [Agentic Web](https://github.com/cognizant-ai-labs/agentic-web) specification, profile
 0.3.
@@ -110,7 +112,7 @@ assistant section. [DEPLOY.md](DEPLOY.md) says how to put it online.
 
 | Check | Result on 27 December 2026 |
 |---|---|
-| Official conformance checker, local copy, `--scripted-only` | `Result: PASS` ([full output](docs/conformance-local.txt)). In this mode a script plays the model, so it does not show that a real model accepts the page's requests |
+| Official conformance checker on the live page, `--scripted-only` | `Result: PASS` ([full output](docs/conformance-live.txt)). In this mode a script plays the model, so it does not show that a real model accepts the page's requests |
 | Tests (`node --test tests/*.test.mjs`) | 111 of 111 pass. They cover the price sums, the token counts, the limit with several calls at once and with streamed replies, hostile files, and the real runtime with the agents |
 | Limit, with the real runtime and a simulated AI provider | Never passed, at 11 different limits from 0.05¢ to 15¢ |
 | Browsers | Chrome 159 and Safari's engine (WebKit), at laptop and phone size |
