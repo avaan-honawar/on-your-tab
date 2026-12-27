@@ -24,6 +24,7 @@ const CARD = `
   .hero { min-height: 100vh !important; padding-top: 0 !important; padding-bottom: 0 !important; align-items: center !important; }
   .hero-words { align-self: center !important; }
   .hero h1 { font-size: 78px !important; }
+  .hero-stage .total { width: 200px !important; }
   .hero h1::before { content: "On Your Tab"; display: block; margin-bottom: 26px; font-size: 25px; letter-spacing: -.01em; font-weight: 600; line-height: 1; }
   on-your-tab { display: none !important; }`;
 
@@ -33,7 +34,7 @@ const PICTURES = [
   { name: "3-receipt", size: "1500x1000@2", steps: [[`${still} scrollTo(0, document.getElementById("meter").offsetTop + document.querySelector(".meter-scroll").offsetHeight - innerHeight); 1`, 1800]] },
   { name: "4-assistant", size: "1500x1000@2", steps: [[to(".assistant-frame", "start"), 500], [sample(0), 4800], [sample(1), 4800], [sample(4), 3600]] },
   { name: "5-price-list", size: "1500x1000@2", steps: [[to("#prices-stage", "end"), 4200], [`(() => { const box = document.getElementById("prices-stage"); const r = box.getBoundingClientRect(); box.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + r.width * 0.36, clientY: r.top + r.height * 0.5, bubbles: true })); })(); 1`, 900]] },
-  { name: "6-one-line", size: "1230x820@2", steps: [[to("#add", "start"), 900]] },
+  { name: "6-one-line", size: "1140x760@2", steps: [[to("#add", "start"), 900]] },
   { name: "thumbnail", size: "1200x800@2", steps: [[style(CARD.replace("78px", "76px")), 8200]] },
   { name: "og", size: "1200x630@1", png: true, out: new URL("../../site/og.png", import.meta.url), steps: [[style(CARD.replace("78px", "72px")), 8200]] },
 ];

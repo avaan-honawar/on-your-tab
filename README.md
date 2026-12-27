@@ -2,9 +2,9 @@
 
 **Agents run in your tab. They also run up your tab.**
 
-On an agentic website, the AI agents run in your browser, on your own AI key. When they
-ask another site's agents for help, those run on your key too. Nobody tells you what a
-question will cost. On Your Tab does three things about that:
+On an agentic website, the AI agents run in your browser, usually on your own AI key. When
+they ask another site's agents for help, those run on your key too. Nobody tells you what
+a question will cost. On Your Tab does three things about that:
 
 1. **A price before you ask.** Paste a site's address and see what one question costs.
 2. **A live meter while the agents work.** Every call, by agent and by site.
@@ -30,10 +30,13 @@ list, all priced on the model most of them use.
 | Typical | about 0.3¢ | about 0.8¢ |
 | The most the official runtime's own limits allow | about 58¢ | about $1.76 |
 
-So a question is nearly always cheap, and nothing on the page tells you about the time it
-is not. At the middle site the gap is about 160 times. The specification asks sites to stop
-"an over-budget request" (section 6) and lists cost controls as work still to do
-(section 7). The official runtime limits steps and time. It has no limit in money.
+So a question is nearly always cheap, and nothing on the page warns you of the time it is
+not. A large model costs more again: a typical question to this very site is about 0.2¢ on
+the model above and about 7¢ on Claude Opus 5.6, where the most is about $12.
+
+The specification asks sites to stop "an over-budget request" (section 6) and lists cost
+controls as work still to do (section 7). The official runtime limits steps and time. It
+has no limit in money.
 
 ## Add the meter to your site
 
