@@ -145,11 +145,11 @@ file.
 
 ## 11. Design
 
-- **One idea, everywhere:** a plate is one call to the model, and its thickness is what it
-  cost. The same plates make the tower, the receipt, the stack beside the chat and the
-  price list.
-- **"At most" is a field of plates**, not a bar, because "180 calls" is easier to see than
-  to read.
+- **One idea, everywhere: plates.** In the tower, the receipt and the stack beside the chat,
+  a plate is one call to the model and its thickness is what it cost.
+- **"At most" is a field of plates**, each the price of one typical question, because "188
+  times as much" is easier to see than to read. In the price list a plate is one site. Both
+  pictures say so.
 - **Small estimates have two digits.** "0.413¢" would claim more than the sum can know.
 - **The meter's button appears** only once something could cost money.
 - **The 3D is drawn by under 500 lines of WebGL** written for this page, with a flat
@@ -166,3 +166,6 @@ file.
 - There is no separate "runaway" site to test against. A very low limit shows the same
   thing with a real key.
 - The work was paused and picked up again on the same day, 27 December 2026.
+- The notes for the person entering (the text to paste, the video script, a study guide)
+  are not in the public code. They are not about the code, and the README says how AI was
+  used.
