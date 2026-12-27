@@ -17,6 +17,8 @@ const smooth = (from, to, at) => { const t = Math.min(1, Math.max(0, (at - from)
 export function startReceipt({ recorded }) {
   const pin = document.querySelector(".meter-pin");
   const list = document.getElementById("meter-layers");
+  const words = pin.querySelector(".meter-words");
+  const phone = matchMedia("(max-width: 860px)"); // the width at which style.css puts the words above the stack
   const stage = makeStage(pin.querySelector("canvas"));
   let plates = [];
   let groups = [];
@@ -53,13 +55,13 @@ export function startReceipt({ recorded }) {
     list.replaceChildren(...groups.map(({ line }) => {
       const item = document.createElement("li");
       item.style.setProperty("--c", colours.get(line.key));
-      const words = document.createElement("b");
-      words.append(Object.assign(document.createElement("span"), { textContent: line.agent === "boat_trips" ? "Boat Trips" : niceName(line.agent) }), Object.assign(document.createElement("span"), { textContent: formatMoney(line.cents * CENT) }));
+      const title = document.createElement("b");
+      title.append(Object.assign(document.createElement("span"), { textContent: line.agent === "boat_trips" ? "Boat Trips" : niceName(line.agent) }), Object.assign(document.createElement("span"), { textContent: formatMoney(line.cents * CENT) }));
       const small = document.createElement("small");
       small.textContent = `${line.partner ? "Another site" : "This site"}, ${line.calls} ${line.calls === 1 ? "call" : "calls"}`;
       const tokens = document.createElement("small");
       tokens.textContent = `${line.input.toLocaleString("en-US")} tokens read, ${line.output.toLocaleString("en-US")} written`;
-      item.append(words, small, tokens);
+      item.append(title, small, tokens);
       if (line.stopped) { const em = document.createElement("em"); em.textContent = "Stopped at the limit"; const last = document.createElement("small"); last.append(em); item.append(last); }
       return item;
     }));
@@ -94,18 +96,23 @@ export function startReceipt({ recorded }) {
 
     const half = (size / 2 - size * 0.19) * 1.4 + size * 0.19;
     const x = stage.project([half, whole / 2, 0])[0] + (narrow ? 10 : 34);
-    let floor = Infinity;
+    let floor = stage.height - 6; // the lowest line stays on the screen
     groups.forEach((group, i) => {
       const item = list.children[i];
       const t = spread(i);
       const [, y] = stage.project([0, group.from + group.h * (group.h > 1 ? 0.72 : 0.6), 0]);
-      if (narrow) item.style.width = `${Math.round(stage.width - x - 20)}px`;
+      item.style.width = `${Math.round(Math.min(narrow ? Infinity : 280, stage.width - x - 20))}px`; // never past the edge
       const room = item.offsetHeight + (narrow ? 8 : 14);
       const place = Math.min(y - 8, floor - room); // labels never overlap, whatever the sums
       floor = place;
       item.style.transform = `translate(${x.toFixed(1)}px, ${(place + (1 - t) * 24).toFixed(1)}px)`;
       item.style.opacity = smooth(0.55, 1, t).toFixed(3);
     });
+    // A short phone has no room for both, so the words leave as the receipt opens.
+    const ceiling = Math.min(floor, stage.project([0, whole, 0])[1] - 6);
+    const gone = phone.matches ? smooth(18, -6, ceiling - words.offsetTop - words.offsetHeight) * smooth(0.03, 0.17, progress) : 0;
+    words.style.opacity = (1 - gone).toFixed(3);
+    words.style.transform = `translateY(${(-28 * gone).toFixed(1)}px)`;
     return Math.abs(progress - target) > 1e-4 || view.x !== pointer.x || view.y !== pointer.y;
   }
 
