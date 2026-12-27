@@ -15,7 +15,8 @@ const GAP = 0.016;
 export function startTower(meter) {
   const root = document.getElementById("assistant-tower");
   const [total, words] = [root.querySelector("b"), root.querySelector("span")];
-  const stage = makeStage(root.querySelector("canvas"));
+  const canvas = root.querySelector("canvas");
+  const stage = makeStage(canvas);
   const view = { x: 0, y: 0 };
   let towers = []; // newest first
   let scale = TALL / 0.15; // height of one cent
@@ -90,7 +91,7 @@ export function startTower(meter) {
     for (const { tag, place } of towers) {
       if (!place?.y) continue;
       const [left, top] = stage.project([place.x, place.y, place.z]);
-      tag.style.transform = `translate(${left.toFixed(1)}px, ${(top - 26).toFixed(1)}px) translate(-50%, -100%)`;
+      tag.style.transform = `translate(${(left + canvas.offsetLeft).toFixed(1)}px, ${(top - 26).toFixed(1)}px) translate(-50%, -100%)`;
     }
     return moving;
   }
