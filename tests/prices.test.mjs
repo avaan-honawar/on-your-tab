@@ -73,7 +73,7 @@ test("money held for a prompt covers the dearest way it can be charged", () => {
 });
 
 test("a provider's token count is read, and nonsense is not believed", () => {
-  assert.deepEqual(readUsage({ prompt_tokens: 100, completion_tokens: 20 }), { input: 100, output: 20, cached: 0, stored: 0, charged: null });
+  assert.deepEqual(readUsage({ prompt_tokens: 100, completion_tokens: 20 }), { input: 100, output: 20, cached: 0, stored: 0, charged: null, exact: false });
   assert.equal(readUsage({ prompt_tokens: 100, completion_tokens: 20, total_tokens: 170 }).output, 70, "thinking counted only in the total");
   assert.equal(readUsage({ prompt_tokens: 100, completion_tokens: 20, prompt_tokens_details: { cached_tokens: 900 } }).cached, 100);
   assert.equal(readUsage({ prompt_tokens: 100, completion_tokens: 20, cost: 0.0001 }).charged, 1e8);

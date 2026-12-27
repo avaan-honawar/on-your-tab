@@ -126,8 +126,8 @@ export class Ledger {
         continue;
       }
       if (decision.stop) throw this.stop(question, request, decision);
-      const { asker, price, inputAbout } = request;
-      const hold = { question, asker, price, model: request.model, money: decision.money, reply: decision.reply, byMoney: decision.byMoney, live: 0, liveOutput: 0, inputAbout };
+      const { asker, price, list = price, seller = "", inputAbout } = request;
+      const hold = { question, asker, price, list, seller, model: request.model, money: decision.money, reply: decision.reply, byMoney: decision.byMoney, live: 0, liveOutput: 0, inputAbout };
       question.holds.add(hold);
       question.calls += 1;
       const line = this.line(question, asker);
@@ -187,8 +187,9 @@ export class Ledger {
 
   /**
    * Write down what a call really cost and release the rest.
-   * usage: { input, output, cached, stored, charged } in tokens. source: "provider" when
-   * the provider counted them, "estimate" when it did not. Null usage means no charge.
+   * usage: { input, output, cached, stored } in tokens, and { charged, exact } in money.
+   * source: "provider" when the provider counted them, "estimate" when it did not. Null
+   * usage means no charge.
    * With `cut`, the reply ran out of money part way: returns the error that says so.
    */
   settle(hold, usage, { source = "provider", cut = false } = {}) {
@@ -200,8 +201,9 @@ export class Ledger {
     hold.cost = 0;
     hold.cut = cut;
     if (usage) {
-      // If the provider says it charged more than its price list, believe the provider.
-      const money = Math.max(costOf(price, usage), usage.charged || 0);
+      // What the provider says it billed is the truth. If that may be only part of the
+      // bill, the public price is the least it can be.
+      const money = usage.exact ? usage.charged : Math.max(costOf(hold.list, usage), usage.charged ?? costOf(price, usage));
       hold.cost = money;
       question.spent += money;
       line.money += money;

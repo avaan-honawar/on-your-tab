@@ -5,7 +5,7 @@ import { Gate } from "../site/meter/src/gate.js";
 import { Roster } from "../site/meter/src/who.js";
 import { costOf } from "../site/lib/prices.js";
 import { PER_MESSAGE, byteLength, estimateTokens, messageText } from "../site/lib/tokens.js";
-import { CENT } from "../site/lib/money.js";
+import { CENT, DOLLAR } from "../site/lib/money.js";
 
 const PRICE = { input: 825_000, output: 4_125_000, cacheRead: 82_500, cacheWrite: 825_000, perCall: 0, maxOutput: 65_536, thinks: true };
 const CHAT = "https://router.example/v1/chat/completions";
@@ -307,12 +307,31 @@ test("a provider that refuses the added options is asked again its own way", asy
   assert.equal(bodies.length, 4, "it remembers");
 });
 
-test("another 400 is passed on as it is", async () => {
-  let sent = 0;
-  const { page } = setup(5, { answer: async () => { sent += 1; return new Response("context too long", { status: 400 }); } });
+test("another 400 is passed on as it is, after one plainer try", async () => {
+  const bodies = [];
+  const { page, ledger } = setup(5, { answer: async (url, init) => { bodies.push(JSON.parse(init.body)); return new Response("context too long", { status: 400 }); } });
   const response = await ask(page);
   assert.equal(await response.text(), "context too long");
-  assert.equal(sent, 1);
+  assert.equal(bodies.length, 2);
+  assert.ok(bodies[0].stream_options && !bodies[1].stream_options);
+  assert.equal(ledger.current.spent, 0);
+  await ask(page, "again");
+  assert.ok(bodies[2].stream_options, "the count was not the trouble, so it is asked for again");
+});
+
+test("a provider that refuses the count without saying so still gets a plain request", async () => {
+  const bodies = [];
+  const { answer } = provider({ silent: true });
+  const { page, ledger } = setup(5, { answer: async (url, init) => {
+    const body = JSON.parse(init.body);
+    bodies.push(body);
+    return body.stream_options ? new Response("Bad request", { status: 422 }) : answer(url, init);
+  } });
+  await read(await ask(page));
+  await read(await ask(page, "again"));
+  assert.equal(bodies.length, 3, "it remembers");
+  assert.ok(bodies.every((body) => body.max_tokens), "the cap is never given up");
+  assert.ok(ledger.receipt().estimated);
 });
 
 test("a site's own shorter cap is kept", async () => {
@@ -370,6 +389,46 @@ test("if a provider says it charged more, the meter believes it", async () => {
   const { page, ledger } = setup(5, { answer: async () => sse([{ choices: [{ delta: { content: "hi" } }] }, { choices: [], usage: { prompt_tokens: 30, completion_tokens: 5, cost: 0.002 } }]) });
   await read(await ask(page));
   assert.equal(ledger.current.spent, 0.2 * CENT);
+});
+
+test("the amount a provider says it billed is used as it is", async () => {
+  const bill = async (usage) => {
+    const { page, ledger } = setup(5, { answer: async () => sse([{ choices: [{ delta: { content: "hi" } }] }, { choices: [], usage: { prompt_tokens: 30_000, completion_tokens: 500, ...usage } }]) });
+    await read(await ask(page));
+    return ledger.current.spent;
+  };
+  const listed = costOf(PRICE, { input: 30_000, output: 500 });
+  assert.equal(await bill({}), listed);
+  // Otari's own amount, below and above the public price.
+  assert.equal(await bill({ cost_usd: "0.000321", pricing_source: "deployment" }), Math.round(0.0321 * CENT));
+  assert.equal(await bill({ cost_usd: "0.040000" }), Math.round(4 * CENT));
+  // OpenRouter's, when it is the whole charge, and when it is only the fee.
+  assert.equal(await bill({ cost: 0.0004, is_byok: false }), Math.round(0.04 * CENT));
+  assert.equal(await bill({ cost: 0.0004, is_byok: true, cost_details: { upstream_inference_cost: 0.002 } }), Math.round(0.24 * CENT));
+  assert.equal(await bill({ cost: 0.0000001 }), listed, "a part of the bill never lowers it");
+  assert.equal(await bill({ cost_usd: "free!" }), listed);
+  assert.equal(await bill({ cost_usd: "-1.000000" }), listed);
+});
+
+test("a provider that charges twice the public price is held to the same limit", async () => {
+  const count = (body) => Math.ceil(JSON.stringify(body.messages).length / 4);
+  const twice = async (url, init) => {
+    const body = JSON.parse(init.body);
+    const usage = { input: count(body), output: body.max_tokens };
+    const cost = (2 * costOf(PRICE, usage)) / DOLLAR;
+    return sse([{ choices: [{ delta: { content: "word ".repeat(200) }, finish_reason: "length" }] }, { choices: [], usage: { prompt_tokens: usage.input, completion_tokens: usage.output, cost_usd: cost.toFixed(6) } }]);
+  };
+  const { page, ledger } = setup(3, { answer: twice, who: () => as("helper") });
+  // The first call is asked to stay small, as most are. From then on its real price is known.
+  await read(await ask(page, "hello", { max_tokens: 40 }));
+  const first = ledger.current.spent;
+  assert.ok(first > 0);
+  for (let i = 0; i < 40; i++) {
+    try { await read(await ask(page, `question ${i} ${"x".repeat(400)}`)); } catch (error) { assert.ok(error instanceof LimitReached); break; }
+  }
+  assert.ok(ledger.current.stopped, "it was stopped");
+  assert.ok(ledger.current.spent > first);
+  assert.ok(ledger.current.spent <= 3 * CENT + 1e6, `${ledger.current.spent / CENT} cents`);
 });
 
 test("lowering the limit during a question takes effect at once", async () => {

@@ -165,12 +165,36 @@ export function readUsage(raw) {
   const total = count(raw.total_tokens);
   if (total !== null && total > input + output) output = total - input;
   const detail = raw.prompt_tokens_details || raw.input_tokens_details || {};
-  const cost = typeof raw.cost === "number" ? picoFromDollars(raw.cost) : null;
   return {
     input,
     output,
     cached: Math.min(count(detail.cached_tokens) ?? 0, input),
     stored: Math.min(count(detail.cache_write_tokens) ?? 0, input),
-    charged: cost, // what the provider says it charged, when it says so
+    ...readCharge(raw),
   };
+}
+
+/**
+ * What the provider says it charged, when it says so. `exact` means that is all of it.
+ *  - Otari sends "cost_usd", the amount it billed, as text with six decimals.
+ *  - OpenRouter sends "cost". When the visitor linked a provider key of their own there,
+ *    that is only OpenRouter's fee, and the provider's charge is sent beside it.
+ */
+function readCharge(raw) {
+  const money = (value) => {
+    const dollars = typeof value === "string" && /^\d{1,9}(\.\d{1,12})?$/.test(value) ? Number(value) : value;
+    return typeof dollars === "number" && dollars >= 0 && dollars < 1e6 ? picoFromDollars(dollars) : null;
+  };
+  const billed = money(raw.cost_usd);
+  if (billed !== null) return { charged: billed, exact: true };
+  const fee = money(raw.cost);
+  const upstream = money(raw.cost_details?.upstream_inference_cost);
+  if (fee !== null && raw.is_byok === true && upstream) return { charged: fee + upstream, exact: true };
+  return { charged: fee, exact: fee !== null && raw.is_byok === false };
+}
+
+/** The same price at a provider that charges this many times the public one. */
+export function markedUp(price, times) {
+  const up = (rates) => Object.fromEntries(Object.entries(rates).map(([key, value]) => [key, ["input", "output", "cacheRead", "cacheWrite", "perCall"].includes(key) ? Math.ceil((value || 0) * times) : value]));
+  return { ...up(price), tiers: (price.tiers || []).map(up) };
 }
