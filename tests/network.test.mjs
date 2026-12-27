@@ -121,6 +121,24 @@ test("another site is contacted only after the visitor agrees, and never when th
   assert.ok(meter.receipt().lines.some(({ partner, site }) => partner && site === "akshit9162.github.io"), "and has its own line on the bill");
 });
 
+test("with a very low limit the partner is stopped, and the visitor still gets an answer", async () => {
+  const before = meter.getLimit();
+  const rayo = PAGES[`${RAYO}rayo.network.json`];
+  PAGES[`${RAYO}rayo.network.json`] = rayo.replace("You find sites.", "You find sites. ".repeat(400)); // about its real size
+  meter.setLimit(0.1);
+  try {
+    const answer = await (await visit()).ask("Find a site that can explain a bank letter, and tell me what asking it would cost.");
+    assert.match(answer, /Rayo was stopped at your limit of 0\.1¢ a question/);
+    const { spent_cents, stopped, lines } = meter.receipt();
+    assert.ok(spent_cents > 0 && spent_cents <= 0.1, `${spent_cents} cents`);
+    assert.equal(stopped.site, "akshit9162.github.io");
+    assert.ok(lines.find(({ front }) => front).calls >= 2, "the guide had the last word");
+  } finally {
+    meter.setLimit(before);
+    PAGES[`${RAYO}rayo.network.json`] = rayo;
+  }
+});
+
 test("the guide says no to paying a bill, and to a request the stand-in does not follow", async () => {
   const { ask } = await visit();
   assert.match(await ask("Can you pay my AI bill for me?"), /^No\. I cannot pay/);

@@ -62,6 +62,8 @@ function guide({ asked, results, last, tools }) {
   }
   const partner = results.find(({ name }) => name === "rayo_rayo");
   if (partner && last === partner) {
+    const limit = /Stopped at your limit of (\S+)/.exec(partner.text)?.[1];
+    if (limit) return { text: `Rayo was stopped at your limit of ${limit} a question, so I have no list from it. You can raise the limit in the meter, or give me a site's address and I will price it.` };
     if (failed(partner)) return { text: `Rayo did not answer: ${partner.text.slice(0, 220)}\n\nNothing else was asked. You can still give me a site's address, and I will price it.` };
     const found = [...partner.text.matchAll(/https?:\/\/[^\s`"'<>),]+/g)].map(([address]) => clean(address)).slice(0, 3);
     if (!found.length) return { text: partner.text };
