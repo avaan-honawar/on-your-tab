@@ -12,7 +12,9 @@ export const HOME = "https://harbour-day.example";
 export const PARTNER_SITE = "https://boat-trips.example";
 export const PARTNER = `${PARTNER_SITE}/boat_trips`;
 export const PROVIDER = "https://model.example/v1";
-export const MODEL = "google/gemini-3.8-flash"; // its public price is used for the sums
+export const MODEL = "google/gemini-3.8-flash";
+// The sums use that model's public price on 26 December 2026, at the dearer time of day.
+export const PRICES = { [MODEL]: { input: 825_000, output: 4_125_000, cacheRead: 82_500, cacheWrite: 825_000, perCall: 0, maxOutput: 65_536, thinks: true } };
 
 const request = { type: "object", properties: { request: { type: "string", description: "What to find out, in plain words." } }, required: ["request"] };
 
