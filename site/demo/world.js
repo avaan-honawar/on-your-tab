@@ -145,15 +145,15 @@ function script(body, chatter) {
  * A provider that behaves: it streams, keeps to the cap it is given and reports what it
  * used. `pace(body)` gives the milliseconds between two pieces of a reply, and `chatter`
  * how many sailings the partner compares in its first round and how many more in each
- * round after it.
+ * round after it. `reply(body)` writes the replies: { text, calls: [{ name, arguments }] }.
  */
-export function createProvider({ pace = () => 0, wait = 0, pieces = 24, chatter = [42, 16] } = {}) {
+export function createProvider({ pace = () => 0, wait = 0, pieces = 24, chatter = [42, 16], reply = (body) => script(body, chatter) } = {}) {
   let id = 0;
   return async function answer(_, init) {
     const { signal } = init;
     const body = JSON.parse(init.body);
     const cap = body.max_completion_tokens ?? body.max_tokens ?? Infinity;
-    const { text = "", calls = [] } = script(body, chatter);
+    const { text = "", calls = [] } = reply(body);
     const input = estimateRequest(body).middle;
     const encoder = new TextEncoder();
     const pause = (ms) => new Promise((resolve, reject) => {
